@@ -199,6 +199,22 @@ function Drinks() {
     editarRegistro(drink.id, 'itens', itens);
   }
 
+  function pgCasaAtivo(drink) {
+    const itens = Array.isArray(drink.itens) ? drink.itens : [];
+    return itens.some((i) => i.descricao === 'pg casa');
+  }
+
+  function togglePgCasa(drink) {
+    const itens = Array.isArray(drink.itens) ? [...drink.itens] : [];
+    const idx = itens.findIndex((i) => i.descricao === 'pg casa');
+    if (idx >= 0) {
+      itens.splice(idx, 1);
+    } else {
+      itens.push({ descricao: 'pg casa', qtd: 1, valorUnit: 0 });
+    }
+    editarRegistro(drink.id, 'itens', itens);
+  }
+
   function adicionarQtdItem(drink, idx) {
     const itens = Array.isArray(drink.itens) ? [...drink.itens] : [];
     itens[idx].qtd += 1;
@@ -401,6 +417,11 @@ function Drinks() {
                 <span style={{ background: 'rgba(0,255,0,0.06)', border: '1px solid #00ff00', color: saldoLiquido(drinkAberta) >= 0 ? '#00ff00' : '#ff5c5c', padding: '6px 10px', borderRadius: 8 }}>
                   Saldo: <strong>R$ {saldoLiquido(drinkAberta).toFixed(2)}</strong>
                 </span>
+                {pgCasaAtivo(drinkAberta) && (
+                  <span style={{ background: 'rgba(221,180,95,0.12)', border: '1px solid #DDB45F', color: '#DDB45F', padding: '6px 10px', borderRadius: 8, fontWeight: 'bold' }}>
+                    PG CASA
+                  </span>
+                )}
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 16, marginBottom: 12 }}>
@@ -437,6 +458,28 @@ function Drinks() {
                     <span style={{ color: 'white', fontSize: 20, fontWeight: 'bold' }}>{countBonusPetisco(drinkAberta)}</span>
                     <button className="btn-primary" onClick={() => addBonusPetisco(drinkAberta)}>+1</button>
                     <button className="btn-secondary" onClick={() => removeBonusPetisco(drinkAberta)}>-1</button>
+                  </div>
+                </div>
+                <div style={{
+                  border: `1px solid ${pgCasaAtivo(drinkAberta) ? 'rgba(221,180,95,0.6)' : 'rgba(221,180,95,0.25)'}`,
+                  borderRadius: 12,
+                  padding: 12,
+                  background: pgCasaAtivo(drinkAberta) ? 'rgba(221,180,95,0.12)' : 'rgba(221,180,95,0.05)'
+                }}>
+                  <div style={{ color: '#DDB45F', fontWeight: 'bold', marginBottom: 8 }}>PG CASA</div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                    <span style={{ color: '#DDB45F', fontSize: 14, fontWeight: 'bold' }}>
+                      {pgCasaAtivo(drinkAberta) ? 'Pagou a casa' : 'Não pagou'}
+                    </span>
+                    <button
+                      className={pgCasaAtivo(drinkAberta) ? 'btn-secondary' : 'btn-primary'}
+                      onClick={() => togglePgCasa(drinkAberta)}
+                    >
+                      {pgCasaAtivo(drinkAberta) ? 'Desmarcar' : 'Marcar PG CASA'}
+                    </button>
+                  </div>
+                  <div style={{ color: '#aaa', fontSize: 12, marginTop: 6 }}>
+                    Apenas sinaliza que a funcionária pagou a casa.
                   </div>
                 </div>
               </div>
@@ -480,7 +523,7 @@ function Drinks() {
                   {(Array.isArray(drinkAberta.itens)
                     ? drinkAberta.itens
                         .map((item, idx) => ({ item, idx }))
-                        .filter(({ item }) => item.descricao !== 'bonus petisco')
+                        .filter(({ item }) => item.descricao !== 'bonus petisco' && item.descricao !== 'pg casa')
                     : []
                   ).map(({ item, idx }) => (
                     <div key={idx} className="card fade-in" style={{ borderColor: 'rgba(0,255,0,0.3)' }}>

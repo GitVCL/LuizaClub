@@ -26,6 +26,11 @@ function bonusPetiscoValor(drink) {
   return countBonusPetisco(drink) * 20;
 }
 
+function pgCasaAtivo(drink) {
+  const itens = Array.isArray(drink.itens) ? drink.itens : [];
+  return itens.some((i) => i.descricao === 'pg casa');
+}
+
 function totalConsumo(drink) {
   const itens = Array.isArray(drink.itens) ? drink.itens : [];
   return itens.reduce((acc, i) => acc + (Number(i.qtd || 0) * Number(i.valorUnit || 0)), 0);
@@ -142,14 +147,21 @@ function DrinksPublic() {
             const consumo = totalConsumo(d);
             const saldo = saldoLiquido(d);
             const itensConsumo = (Array.isArray(d.itens)
-              ? d.itens.filter((i) => i.descricao !== 'bonus petisco')
+              ? d.itens.filter((i) => i.descricao !== 'bonus petisco' && i.descricao !== 'pg casa')
               : []);
             const progresso = Math.min(100, Math.round(((d.quantidade || 0) / Math.max(1, d.meta || 20)) * 100));
 
             return (
               <div key={d.id} className="card fade-in" style={{ borderColor: 'rgba(0,255,0,0.25)' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <div style={{ color: 'white', fontWeight: 'bold', fontSize: 16 }}>{d.funcionaria || '—'}</div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                    <span style={{ color: 'white', fontWeight: 'bold', fontSize: 16 }}>{d.funcionaria || '—'}</span>
+                    {pgCasaAtivo(d) && (
+                      <span style={{ background: 'rgba(221,180,95,0.12)', border: '1px solid #DDB45F', color: '#DDB45F', padding: '4px 8px', borderRadius: 8, fontSize: 11, fontWeight: 'bold' }}>
+                        PG CASA
+                      </span>
+                    )}
+                  </div>
                   <div style={{ color: '#aaa', fontSize: 12 }}>
                     {formatDate(d.periodoInicio)} — {formatDate(d.periodoFim)}
                   </div>
