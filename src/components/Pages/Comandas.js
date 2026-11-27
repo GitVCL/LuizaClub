@@ -1661,29 +1661,41 @@ const excluirComandaConfirmada = async () => {
             <p style={{ color: 'white', marginBottom: '20px', fontSize: '15px' }}>
               Informe a senha para {senhaModal.tipo === 'qtd' ? 'reduzir a quantidade' : 'cancelar o produto'}:
             </p>
-            <input
-              type="password"
-              inputMode="numeric"
-              autoFocus
-              value={senhaInput}
-              onChange={(e) => setSenhaInput(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') validarSenhaCancelamento();
+            <form
+              autoComplete="off"
+              onSubmit={(e) => {
+                e.preventDefault();
+                validarSenhaCancelamento();
               }}
-              placeholder="Senha"
-              style={{
-                width: '100%',
-                boxSizing: 'border-box',
-                padding: '12px',
-                borderRadius: '8px',
-                border: '2px solid #00ff00',
-                backgroundColor: 'rgba(0, 0, 0, 0.7)',
-                color: '#00ff00',
-                fontSize: '18px',
-                textAlign: 'center',
-                letterSpacing: '4px'
-              }}
-            />
+            >
+              <input
+                type="password"
+                inputMode="numeric"
+                autoFocus
+                autoComplete="new-password"
+                name="senha-cancelamento-item"
+                data-lpignore="true"
+                data-1p-ignore="true"
+                data-bwignore="true"
+                data-form-type="other"
+                spellCheck={false}
+                value={senhaInput}
+                onChange={(e) => setSenhaInput(e.target.value)}
+                placeholder="Senha"
+                style={{
+                  width: '100%',
+                  boxSizing: 'border-box',
+                  padding: '12px',
+                  borderRadius: '8px',
+                  border: '2px solid #00ff00',
+                  backgroundColor: 'rgba(0, 0, 0, 0.7)',
+                  color: '#00ff00',
+                  fontSize: '18px',
+                  textAlign: 'center',
+                  letterSpacing: '4px'
+                }}
+              />
+            </form>
             {senhaErro && (
               <div style={{ color: '#ff5c5c', marginTop: '10px', fontSize: '13px' }}>
                 {senhaErro}
