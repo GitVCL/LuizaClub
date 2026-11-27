@@ -4,6 +4,7 @@ import '../GlobalLayout.css';
 import ProductSearch from '../ProductSearch';
 
 const API_BASE = process.env.REACT_APP_API_BASE_URL || 'http://localhost:3000';
+const SENHA_CANCELAMENTO = '202030';
 
 const Comandas = () => {
   const [comandas, setComandas] = useState([]);
@@ -13,6 +14,11 @@ const Comandas = () => {
   const [dono, setDono] = useState('');
   const [criando, setCriando] = useState(false);
   const [numeroComanda, setNumeroComanda] = useState('');
+  const [garcom, setGarcom] = useState('');
+  const [donoNovo, setDonoNovo] = useState('');
+  const [senhaModal, setSenhaModal] = useState(null);
+  const [senhaInput, setSenhaInput] = useState('');
+  const [senhaErro, setSenhaErro] = useState('');
   const [produtos, setProdutos] = useState([]);
   const [modalExcluir, setModalExcluir] = useState(false);
   const [finalizadosVisivel, setFinalizadosVisivel] = useState(false);
@@ -49,36 +55,38 @@ const Comandas = () => {
   const carregarComandas = async () => {
     try {
       const userId = localStorage.getItem('userId');
-      const res = await fetch(`${API_BASE}/api/comandas/${userId}`);
+      const url = new URL(`${API_BASE}/api/comandas/${userId}`);
+      url.searchParams.set('status', 'aberta');
+      const res = await fetch(url.toString());
       const data = await res.json();
-      setComandas(data.filter(c => c.status !== 'finalizada'));
+      setComandas(data);
     } catch (err) {
       console.error('Erro ao carregar comandas:', err);
     }
   };
 
   const carregarComandasFinalizadas = async () => {
+    if (!filtroInicio && !filtroFim) {
+      alert('Informe pelo menos uma data (início ou fim) para pesquisar os finalizados.');
+      return;
+    }
     setFinalizadosCarregando(true);
     try {
       const userId = localStorage.getItem('userId');
-      const res = await fetch(`${API_BASE}/api/comandas/${userId}`);
+      const url = new URL(`${API_BASE}/api/comandas/${userId}`);
+      url.searchParams.set('status', 'finalizada');
+      if (filtroInicio) url.searchParams.set('dataInicio', filtroInicio);
+      if (filtroFim) url.searchParams.set('dataFim', filtroFim);
+      if (filtroNome.trim()) url.searchParams.set('nome', filtroNome.trim());
+      const res = await fetch(url.toString());
       const data = await res.json();
-      const lista = data
-        .filter(c => c.status === 'finalizada')
-        .sort((a, b) => new Date(b.encerradaEm) - new Date(a.encerradaEm));
-      setComandasFinalizadas(lista);
+      setComandasFinalizadas(data);
     } catch (err) {
       console.error('Erro ao carregar comandas finalizadas:', err);
     } finally {
       setFinalizadosCarregando(false);
     }
   };
-
-  useEffect(() => {
-    if (finalizadosVisivel) {
-      carregarComandasFinalizadas();
-    }
-  }, [finalizadosVisivel]);
 
   const carregarProdutos = async () => {
     try {
@@ -92,13 +100,14 @@ const Comandas = () => {
     }
   };
 
-  const criarComanda = async (numero) => {
+  const criarComanda = async (numero, garcomNome, donoNome) => {
     const userId = localStorage.getItem('userId');
     const nova = {
       nome: `Comanda #${numero}`,
       itens: [],
       total: 0,
-      dono: '',
+      dono: donoNome || '',
+      garcom: garcomNome || '',
       userId,
       status: 'aberta',
       criadaEm: new Date()
@@ -230,7 +239,19 @@ const Comandas = () => {
     salvarComandaNoBanco(comAtualizada);
   };
 
-  const removerQuantidade = (idx) => {
+  const removerQuantidade = (idx) => solicitarCancelamento('qtd', idx);
+
+  const removerItem = (idx) => solicitarCancelamento('item', idx);
+
+  // Abre o modal de senha para cancelar/reduzir um produto
+  const solicitarCancelamento = (tipo, idx) => {
+    setSenhaInput('');
+    setSenhaErro('');
+    setSenhaModal({ tipo, idx });
+  };
+
+  // Reduz a quantidade do item (senha já validada)
+  const executarRemocaoQuantidade = (idx) => {
     const novosItens = [...itens];
     if (novosItens[idx].qtd > 1) {
       novosItens[idx].qtd -= 1;
@@ -242,11 +263,12 @@ const Comandas = () => {
       setComandas(comandas.map(c => c.id === comAtualizada.id ? comAtualizada : c));
       salvarComandaNoBanco(comAtualizada);
     } else {
-      removerItem(idx);
+      executarRemocaoItem(idx);
     }
   };
 
-  const removerItem = (idx) => {
+  // Remove o item inteiro (senha já validada)
+  const executarRemocaoItem = (idx) => {
     const itemRemovido = itens[idx];
     const novosItens = itens.filter((_, i) => i !== idx);
     const novoTotal = valorTotal - (itemRemovido.valorUnit * itemRemovido.qtd);
@@ -256,6 +278,24 @@ const Comandas = () => {
     setComandaAberta(comAtualizada);
     setComandas(comandas.map(c => c.id === comAtualizada.id ? comAtualizada : c));
     salvarComandaNoBanco(comAtualizada);
+  };
+
+  const validarSenhaCancelamento = () => {
+    if (senhaInput !== SENHA_CANCELAMENTO) {
+      setSenhaErro('Senha incorreta. Tente novamente.');
+      setSenhaInput('');
+      return;
+    }
+    const acao = senhaModal;
+    setSenhaModal(null);
+    setSenhaInput('');
+    setSenhaErro('');
+    if (!acao) return;
+    if (acao.tipo === 'qtd') {
+      executarRemocaoQuantidade(acao.idx);
+    } else {
+      executarRemocaoItem(acao.idx);
+    }
   };
 
   const adicionar10PorCento = () => {
@@ -299,7 +339,11 @@ const handleSelectGirlForCommission = async (girl) => {
       if (itemExistente) {
         novosItens = itens.map(item =>
           item.descricao === descricaoFinal
-            ? { ...item, qtd: item.qtd + 1 }
+            ? {
+                ...item,
+                qtd: item.qtd + 1,
+                bebedores: [...(Array.isArray(item.bebedores) ? item.bebedores : []), girl.funcionaria]
+              }
             : item
         );
       } else {
@@ -307,7 +351,8 @@ const handleSelectGirlForCommission = async (girl) => {
           descricao: descricaoFinal,
           qtd: 1,
           valorUnit: pendingCommissionItem.valorUnit,
-          comissionado: true
+          comissionado: true,
+          bebedores: [girl.funcionaria]
         }];
       }
 
@@ -692,13 +737,51 @@ const excluirComandaConfirmada = async () => {
                 minWidth: '120px'
               }}
             />
+            <label style={{ color: '#00ff00', fontWeight: 'bold' }}>
+              NOME DO GARÇOM:
+            </label>
+            <input
+              type="text"
+              value={garcom}
+              onChange={(e) => setGarcom(e.target.value)}
+              placeholder="Ex: João"
+              style={{
+                padding: '8px 12px',
+                borderRadius: '8px',
+                border: '2px solid #00ff00',
+                backgroundColor: 'rgba(0, 0, 0, 0.7)',
+                color: '#00ff00',
+                minWidth: '160px'
+              }}
+            />
+            <label style={{ color: '#00ff00', fontWeight: 'bold' }}>
+              DONO (CLIENTE):
+            </label>
+            <input
+              type="text"
+              value={donoNovo}
+              onChange={(e) => setDonoNovo(e.target.value)}
+              placeholder="Ex: Cliente (opcional)"
+              style={{
+                padding: '8px 12px',
+                borderRadius: '8px',
+                border: '2px solid #00ff00',
+                backgroundColor: 'rgba(0, 0, 0, 0.7)',
+                color: '#00ff00',
+                minWidth: '160px'
+              }}
+            />
             <button 
               className="btn-primary"
               onClick={() => {
-                if (numeroComanda.trim() !== '') {
-                  criarComanda(numeroComanda);
+                if (numeroComanda.trim() !== '' && garcom.trim() !== '') {
+                  criarComanda(numeroComanda, garcom.trim(), donoNovo.trim());
                   setNumeroComanda('');
+                  setGarcom('');
+                  setDonoNovo('');
                   setCriando(false);
+                } else {
+                  alert('Informe o número da comanda e o nome do garçom.');
                 }
               }}
             >
@@ -706,7 +789,12 @@ const excluirComandaConfirmada = async () => {
             </button>
             <button 
               className="btn-secondary"
-              onClick={() => setCriando(false)}
+              onClick={() => {
+                setCriando(false);
+                setNumeroComanda('');
+                setGarcom('');
+                setDonoNovo('');
+              }}
             >
               Cancelar
             </button>
@@ -738,6 +826,13 @@ const excluirComandaConfirmada = async () => {
               color: 'white'
             }}>
               <strong>Dono:</strong> {c.dono || '---'}
+            </p>
+            <p style={{ 
+              fontSize: '16px', 
+              marginBottom: '15px',
+              color: 'white'
+            }}>
+              <strong>Garçom:</strong> {c.garcom || '---'}
             </p>
             <button 
               className="btn-primary"
@@ -771,14 +866,26 @@ const excluirComandaConfirmada = async () => {
               paddingBottom: '15px',
               borderBottom: '2px solid #00ff00'
             }}>
-              <h2 style={{ 
-                margin: 0, 
-                color: '#00ff00', 
-                fontSize: 'clamp(20px, 4vw, 28px)',
-                fontWeight: 'bold'
-              }}>
-                {comandaAberta.nome}
-              </h2>
+              <div>
+                <h2 style={{ 
+                  margin: 0, 
+                  color: '#00ff00', 
+                  fontSize: 'clamp(20px, 4vw, 28px)',
+                  fontWeight: 'bold'
+                }}>
+                  {comandaAberta.nome}
+                </h2>
+                {comandaAberta.garcom && (
+                  <div style={{ color: '#ffc107', fontSize: '14px', marginTop: '4px' }}>
+                    Garçom: {comandaAberta.garcom}
+                  </div>
+                )}
+                {comandaAberta.dono && (
+                  <div style={{ color: '#ffc107', fontSize: '14px', marginTop: '2px' }}>
+                    Dono: {comandaAberta.dono}
+                  </div>
+                )}
+              </div>
               <button 
                 onClick={fecharComanda}
                 style={{
@@ -879,6 +986,11 @@ const excluirComandaConfirmada = async () => {
                         fontSize: '16px'
                       }}>
                         {item.descricao}
+                        {Array.isArray(item.bebedores) && item.bebedores.length > 0 && (
+                          <div style={{ color: '#ffc107', fontSize: '13px', fontWeight: 'normal', marginTop: '4px' }}>
+                            🍸 {item.bebedores.join(', ')}
+                          </div>
+                        )}
                       </div>
                       <div style={{
                         display: 'grid',
@@ -1014,6 +1126,11 @@ const excluirComandaConfirmada = async () => {
                           fontWeight: '500'
                         }}>
                           {item.descricao}
+                          {Array.isArray(item.bebedores) && item.bebedores.length > 0 && (
+                            <div style={{ color: '#ffc107', fontSize: '12px', fontWeight: 'normal', marginTop: '2px' }}>
+                              🍸 {item.bebedores.join(', ')}
+                            </div>
+                          )}
                         </td>
                         <td style={{ 
                           padding: '12px 8px', 
@@ -1197,7 +1314,12 @@ const excluirComandaConfirmada = async () => {
       >
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <h3 style={{ margin: 0 }}>Finalizados</h3>
-          <button className="btn-secondary" onClick={() => setFinalizadosVisivel(v => !v)}>
+          <button className="btn-secondary" onClick={() => {
+            setFinalizadosVisivel(v => !v);
+            if (finalizadosVisivel) {
+              setComandasFinalizadas([]);
+            }
+          }}>
             {finalizadosVisivel ? 'Ocultar' : 'Mostrar'}
           </button>
         </div>
@@ -1207,20 +1329,25 @@ const excluirComandaConfirmada = async () => {
             {/* Filtros */}
             <div className="form-grid" style={{ marginBottom: 12 }}>
               <div className="form-group">
-                <label className="form-label">Data Início</label>
+                <label className="form-label">Data Início *</label>
                 <input type="date" className="form-input" value={filtroInicio} onChange={e => setFiltroInicio(e.target.value)} />
               </div>
               <div className="form-group">
-                <label className="form-label">Data Fim</label>
+                <label className="form-label">Data Fim *</label>
                 <input type="date" className="form-input" value={filtroFim} onChange={e => setFiltroFim(e.target.value)} />
               </div>
               <div className="form-group">
                 <label className="form-label">Buscar por Nome</label>
                 <input type="text" className="form-input" placeholder="Ex: Maria" value={filtroNome} onChange={e => setFiltroNome(e.target.value)} />
               </div>
-              <div className="form-group" style={{ alignSelf: 'end' }}>
-                <button className="btn-secondary" onClick={() => { setFiltroInicio(''); setFiltroFim(''); setFiltroNome(''); }}>Limpar Filtro</button>
+              <div className="form-group" style={{ alignSelf: 'end', display: 'flex', gap: '8px' }}>
+                <button className="btn-primary" onClick={carregarComandasFinalizadas}>🔍 Buscar</button>
+                <button className="btn-secondary" onClick={() => { setFiltroInicio(''); setFiltroFim(''); setFiltroNome(''); setComandasFinalizadas([]); }}>Limpar</button>
               </div>
+            </div>
+
+            <div style={{ marginBottom: 12, padding: '10px 12px', backgroundColor: 'rgba(0, 255, 0, 0.08)', borderRadius: '6px', border: '1px solid rgba(0, 255, 0, 0.3)', color: '#aaa', fontSize: '13px' }}>
+              ⚠️ Informe um período (Data Início e/ou Data Fim) e clique em <strong style={{color:'#00ff00'}}>BUSCAR</strong> para carregar as comandas finalizadas do período.
             </div>
 
             {/* Lista */}
@@ -1228,27 +1355,17 @@ const excluirComandaConfirmada = async () => {
               <div>Carregando...</div>
             ) : (
               (() => {
-                const porData = (!filtroInicio && !filtroFim) ? comandasFinalizadas : comandasFinalizadas.filter(c => {
-                  if (!c.encerradaEm) return false;
-                  const encerrado = new Date(c.encerradaEm);
-                  const inicio = filtroInicio ? new Date(`${filtroInicio}T00:00:00`) : null;
-                  const fim = filtroFim ? new Date(`${filtroFim}T23:59:59`) : null;
-                  if (inicio && encerrado < inicio) return false;
-                  if (fim && encerrado > fim) return false;
-                  return true;
-                });
-                const filtrados = (!filtroNome ? porData : porData.filter(c => {
-                  const base = ((c.dono || '') + ' ' + (c.nome || '')).toLowerCase();
-                  return base.includes(filtroNome.trim().toLowerCase());
-                }));
+                const filtrados = comandasFinalizadas;
 
                 return (
                   <>
-                    <div style={{ marginBottom: 8, color: '#00ff00', fontWeight: 'bold' }}>
-                      Total encontrados: {filtrados.length}
-                    </div>
-                    {filtrados.length === 0 ? (
-                      <div className="card">Nenhuma comanda finalizada</div>
+                    {comandasFinalizadas.length > 0 && (
+                      <div style={{ marginBottom: 8, color: '#00ff00', fontWeight: 'bold' }}>
+                        Total encontrados: {filtrados.length}
+                      </div>
+                    )}
+                    {comandasFinalizadas.length === 0 ? (
+                      <div className="card">Nenhuma comanda finalizada encontrada para o período informado.</div>
                     ) : (
                       <div className="responsive-grid">
                         {filtrados.map((c) => {
@@ -1331,6 +1448,11 @@ const excluirComandaConfirmada = async () => {
                                                 {item?.comissionado && (
                                                   <span style={{ fontSize: '10px', backgroundColor: '#ffc107', color: '#000', padding: '2px 6px', borderRadius: '4px', marginLeft: '6px' }}>COM</span>
                                                 )}
+                                                {Array.isArray(item?.bebedores) && item.bebedores.length > 0 && (
+                                                  <div style={{ color: '#ffc107', fontSize: '12px', fontWeight: 'normal', marginTop: '2px' }}>
+                                                    🍸 {item.bebedores.join(', ')}
+                                                  </div>
+                                                )}
                                               </div>
                                               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px', color: 'white', fontSize: '13px' }}>
                                                 <div><strong>Qtd:</strong> {item?.qtd || 0}</div>
@@ -1370,6 +1492,11 @@ const excluirComandaConfirmada = async () => {
                                                     {item?.descricao || 'Item'}
                                                     {item?.comissionado && (
                                                       <span style={{ fontSize: '10px', backgroundColor: '#ffc107', color: '#000', padding: '1px 5px', borderRadius: '3px', marginLeft: '6px' }}>COM</span>
+                                                    )}
+                                                    {Array.isArray(item?.bebedores) && item.bebedores.length > 0 && (
+                                                      <div style={{ color: '#ffc107', fontSize: '12px', fontWeight: 'normal', marginTop: '2px' }}>
+                                                        🍸 {item.bebedores.join(', ')}
+                                                      </div>
                                                     )}
                                                   </td>
                                                   <td style={{ padding: '8px 10px', color: 'white', textAlign: 'center' }}>{qtd}</td>
@@ -1502,6 +1629,102 @@ const excluirComandaConfirmada = async () => {
             >
               Cancelar
             </button>
+          </div>
+        </div>
+      )}
+
+      {/* Modal de Senha para cancelar/reduzir produto */}
+      {senhaModal && (
+        <div style={{
+          position: 'fixed',
+          top: 0, left: 0, right: 0, bottom: 0,
+          backgroundColor: 'rgba(0, 0, 0, 0.9)',
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+          zIndex: 2100,
+          padding: '20px'
+        }}>
+          <div style={{
+            backgroundColor: '#1a1a1a',
+            border: '2px solid #00ff00',
+            borderRadius: '15px',
+            padding: '30px',
+            width: '100%',
+            maxWidth: '420px',
+            textAlign: 'center',
+            boxShadow: '0 0 30px rgba(0, 255, 0, 0.2)'
+          }}>
+            <h2 style={{ color: '#00ff00', marginBottom: '15px', fontSize: '22px' }}>
+              🔒 Senha necessária
+            </h2>
+            <p style={{ color: 'white', marginBottom: '20px', fontSize: '15px' }}>
+              Informe a senha para {senhaModal.tipo === 'qtd' ? 'reduzir a quantidade' : 'cancelar o produto'}:
+            </p>
+            <input
+              type="password"
+              inputMode="numeric"
+              autoFocus
+              value={senhaInput}
+              onChange={(e) => setSenhaInput(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') validarSenhaCancelamento();
+              }}
+              placeholder="Senha"
+              style={{
+                width: '100%',
+                boxSizing: 'border-box',
+                padding: '12px',
+                borderRadius: '8px',
+                border: '2px solid #00ff00',
+                backgroundColor: 'rgba(0, 0, 0, 0.7)',
+                color: '#00ff00',
+                fontSize: '18px',
+                textAlign: 'center',
+                letterSpacing: '4px'
+              }}
+            />
+            {senhaErro && (
+              <div style={{ color: '#ff5c5c', marginTop: '10px', fontSize: '13px' }}>
+                {senhaErro}
+              </div>
+            )}
+            <div style={{ display: 'flex', gap: '12px', marginTop: '25px', justifyContent: 'center', flexWrap: 'wrap' }}>
+              <button
+                onClick={validarSenhaCancelamento}
+                style={{
+                  padding: '12px 30px',
+                  backgroundColor: '#00ff00',
+                  border: 'none',
+                  color: '#000',
+                  borderRadius: '8px',
+                  cursor: 'pointer',
+                  fontSize: '16px',
+                  fontWeight: 'bold'
+                }}
+              >
+                Confirmar
+              </button>
+              <button
+                onClick={() => {
+                  setSenhaModal(null);
+                  setSenhaInput('');
+                  setSenhaErro('');
+                }}
+                style={{
+                  padding: '12px 30px',
+                  backgroundColor: 'transparent',
+                  border: '1px solid #ff4444',
+                  color: '#ff4444',
+                  borderRadius: '8px',
+                  cursor: 'pointer',
+                  fontSize: '16px',
+                  fontWeight: 'bold'
+                }}
+              >
+                Cancelar
+              </button>
+            </div>
           </div>
         </div>
       )}

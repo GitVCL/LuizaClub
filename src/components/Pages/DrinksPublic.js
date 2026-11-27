@@ -26,7 +26,7 @@ function bonusPetiscoValor(drink) {
   return countBonusPetisco(drink) * 20;
 }
 
-function pgCasaAtivo(drink) {
+function temPgCasa(drink) {
   const itens = Array.isArray(drink.itens) ? drink.itens : [];
   return itens.some((i) => i.descricao === 'pg casa');
 }
@@ -144,6 +144,7 @@ function DrinksPublic() {
           {filtrada.map((d) => {
             const qtdBonus = countBonusPetisco(d);
             const valorBonus = bonusPetiscoValor(d);
+            const qtdPgCasa = temPgCasa(d) ? 'OK' : 'OFF';
             const consumo = totalConsumo(d);
             const saldo = saldoLiquido(d);
             const itensConsumo = (Array.isArray(d.itens)
@@ -153,15 +154,8 @@ function DrinksPublic() {
 
             return (
               <div key={d.id} className="card fade-in" style={{ borderColor: 'rgba(0,255,0,0.25)' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                    <span style={{ color: 'white', fontWeight: 'bold', fontSize: 16 }}>{d.funcionaria || '—'}</span>
-                    {pgCasaAtivo(d) && (
-                      <span style={{ background: 'rgba(221,180,95,0.12)', border: '1px solid #DDB45F', color: '#DDB45F', padding: '4px 8px', borderRadius: 8, fontSize: 11, fontWeight: 'bold' }}>
-                        PG CASA
-                      </span>
-                    )}
-                  </div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <div style={{ color: 'white', fontWeight: 'bold', fontSize: 16 }}>{d.funcionaria || '—'}</div>
                   <div style={{ color: '#aaa', fontSize: 12 }}>
                     {formatDate(d.periodoInicio)} — {formatDate(d.periodoFim)}
                   </div>
@@ -212,6 +206,27 @@ function DrinksPublic() {
                   <div style={{ marginTop: 4, fontSize: 12, color: '#aaa' }}>
                     Valor: <span style={{ color: '#ffc107', fontWeight: 'bold' }}>R$ {valorBonus.toFixed(2)}</span>
                     <span style={{ color: '#666', marginLeft: 6 }}>(R$ 20/unidade)</span>
+                  </div>
+                </div>
+
+                {/* ============ BLOCO: PG CASA ============ */}
+                <div style={{
+                  marginTop: 12,
+                  padding: '10px 12px',
+                  backgroundColor: 'rgba(79, 195, 247, 0.08)',
+                  border: '1px solid rgba(79, 195, 247, 0.35)',
+                  borderRadius: 8
+                }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <div style={{ color: '#4fc3f7', fontWeight: 'bold', fontSize: 13 }}>
+                      🏠 PG CASA
+                    </div>
+                    <div style={{ color: qtdPgCasa === 'OK' ? '#4fc3f7' : '#ff5c5c', fontWeight: 'bold', fontSize: 16 }}>
+                      {qtdPgCasa}
+                    </div>
+                  </div>
+                  <div style={{ marginTop: 4, fontSize: 12, color: '#666' }}>
+                    Informativo (não altera o saldo)
                   </div>
                 </div>
 
