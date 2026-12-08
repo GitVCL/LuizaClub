@@ -132,10 +132,10 @@ const Finalizados = () => {
           padding: '25px',
           backgroundColor: 'rgba(0, 0, 0, 0.8)',
           borderRadius: '15px',
-          border: '2px solid #00ff00'
+          border: '2px solid #e10600'
         }}>
           <h3 style={{
-            color: '#00ff00',
+            color: '#e10600',
             textAlign: 'center',
             marginBottom: '25px',
             fontSize: '22px',
@@ -157,18 +157,18 @@ const Finalizados = () => {
                 fontSize: '18px',
                 fontWeight: 'bold',
                 borderRadius: '12px',
-                border: filtroAtivo === 'dia' ? '3px solid #00ff00' : '2px solid #666',
-                backgroundColor: filtroAtivo === 'dia' ? '#00ff00' : 'rgba(0, 0, 0, 0.7)',
-                color: filtroAtivo === 'dia' ? '#000' : '#00ff00',
+                border: filtroAtivo === 'dia' ? '3px solid #e10600' : '2px solid #666',
+                backgroundColor: filtroAtivo === 'dia' ? '#e10600' : 'rgba(0, 0, 0, 0.7)',
+                color: filtroAtivo === 'dia' ? '#000' : '#e10600',
                 cursor: 'pointer',
                 transition: 'all 0.3s ease',
-                boxShadow: filtroAtivo === 'dia' ? '0 6px 20px rgba(0, 255, 0, 0.4)' : '0 2px 8px rgba(0, 0, 0, 0.3)',
+                boxShadow: filtroAtivo === 'dia' ? '0 6px 20px rgba(225, 6, 0, 0.4)' : '0 2px 8px rgba(0, 0, 0, 0.3)',
                 transform: filtroAtivo === 'dia' ? 'translateY(-3px)' : 'translateY(0)',
                 minWidth: '120px'
               }}
               onMouseEnter={(e) => {
                 if (filtroAtivo !== 'dia') {
-                  e.target.style.backgroundColor = 'rgba(0, 255, 0, 0.1)';
+                  e.target.style.backgroundColor = 'rgba(225, 6, 0, 0.1)';
                   e.target.style.transform = 'translateY(-2px)';
                 }
               }}
@@ -189,18 +189,18 @@ const Finalizados = () => {
                 fontSize: '18px',
                 fontWeight: 'bold',
                 borderRadius: '12px',
-                border: filtroAtivo === 'semana' ? '3px solid #00ff00' : '2px solid #666',
-                backgroundColor: filtroAtivo === 'semana' ? '#00ff00' : 'rgba(0, 0, 0, 0.7)',
-                color: filtroAtivo === 'semana' ? '#000' : '#00ff00',
+                border: filtroAtivo === 'semana' ? '3px solid #e10600' : '2px solid #666',
+                backgroundColor: filtroAtivo === 'semana' ? '#e10600' : 'rgba(0, 0, 0, 0.7)',
+                color: filtroAtivo === 'semana' ? '#000' : '#e10600',
                 cursor: 'pointer',
                 transition: 'all 0.3s ease',
-                boxShadow: filtroAtivo === 'semana' ? '0 6px 20px rgba(0, 255, 0, 0.4)' : '0 2px 8px rgba(0, 0, 0, 0.3)',
+                boxShadow: filtroAtivo === 'semana' ? '0 6px 20px rgba(225, 6, 0, 0.4)' : '0 2px 8px rgba(0, 0, 0, 0.3)',
                 transform: filtroAtivo === 'semana' ? 'translateY(-3px)' : 'translateY(0)',
                 minWidth: '120px'
               }}
               onMouseEnter={(e) => {
                 if (filtroAtivo !== 'semana') {
-                  e.target.style.backgroundColor = 'rgba(0, 255, 0, 0.1)';
+                  e.target.style.backgroundColor = 'rgba(225, 6, 0, 0.1)';
                   e.target.style.transform = 'translateY(-2px)';
                 }
               }}
@@ -218,7 +218,7 @@ const Finalizados = () => {
           <div style={{
              marginTop: '20px',
              textAlign: 'center',
-             color: '#00ff00',
+             color: '#e10600',
              fontSize: '16px'
            }}>
              Mostrando: <strong>{filtroAtivo === 'dia' ? 'Hoje (últimos 10)' : 'Esta Semana (últimos 50)'}</strong> | 
@@ -285,7 +285,7 @@ const Finalizados = () => {
                   margin: '8px 0', 
                   fontSize: '18px',
                   fontWeight: '600',
-                  color: '#28a745'
+                  color: '#e10600'
                 }}>
                   Total: R$ {item.total.toFixed(2)}
                 </p>

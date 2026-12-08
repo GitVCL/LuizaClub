@@ -15,6 +15,7 @@ import Relatorio from './components/Pages/Relatorio.js'
 import Drinks from './components/Pages/Drinks.js';
 import Quartos from './components/Pages/Quartos.js';
 import DrinksPublic from './components/Pages/DrinksPublic.js';
+import Taxa from './components/Pages/Taxa.js';
 
 
 function App() {
@@ -62,6 +63,8 @@ function App() {
           <Route path="/drinks-public" element={<DrinksPublic />} />
           {/* Rota para Quartos */}
           <Route path="/quartos" element={<Quartos />} />
+          {/* Rota para Taxa */}
+          <Route path="/taxa" element={<Taxa />} />
 
 
 

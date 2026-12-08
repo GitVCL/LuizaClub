@@ -22,7 +22,7 @@ body {
   background-color: rgba(0, 0, 0, 0.7);
   padding: 30px;
   border-radius: 12px;
-  box-shadow: 0 0 20px rgba(0, 255, 0, 0.4);
+  box-shadow: 0 0 20px rgba(225, 6, 0, 0.4);
   text-align: center;
   width: 300px;
   color: white;
@@ -47,14 +47,14 @@ body {
   padding: 10px;
   border: none;
   border-radius: 8px;
-  background-color: #4CAF50;
+  background-color: #e10600;
   color: white;
   cursor: pointer;
   transition: background-color 0.3s;
 }
 
 .login-form button:hover {
-  background-color: #45a049;
+  background-color: #a80500;
 }
 
 .manter-logado {
@@ -71,7 +71,7 @@ body {
   width: auto;
   margin: 0;
   transform: scale(1.2);
-  accent-color: #4CAF50;
+  accent-color: #e10600;
 }
 
 .manter-logado label {

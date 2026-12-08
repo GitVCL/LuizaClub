@@ -81,12 +81,12 @@
 
 .comanda-card {
   background-color: rgba(139, 0, 0, 0.75);
-  border: 2px solid #0f0;
+  border: 2px solid #e10600;
   padding: 20px;
   border-radius: 10px;
   width: 220px;
   text-align: center;
-  box-shadow: 0 0 10px #0f0;
+  box-shadow: 0 0 10px #e10600;
 }
 
 .comanda-card h3 {
@@ -129,14 +129,14 @@
 
 .modal-comanda {
   background-color: rgba(0, 0, 0, 0.85);
-  border: 2px solid #0f0;
+  border: 2px solid #e10600;
   border-radius: 12px;
   padding: 30px;
   width: 900px;
   max-width: 90%;
   text-align: center;
-  color: #317e13;
-  box-shadow: 0 0 20px #0f0;
+  color: #e10600;
+  box-shadow: 0 0 20px #e10600;
   animation: aparecer 0.2s ease-out;
 }
 
@@ -146,13 +146,13 @@
   gap: 12px;
   padding: 10px 0;
   font-size: 14px;
-  color: #0f0;
+  color: #e10600;
   flex-wrap: wrap;
 }
 
 .info-topo-comanda span {
-  background-color: rgba(0, 255, 0, 0.05);
-  border: 1px solid #0f0;
+  background-color: rgba(225, 6, 0, 0.05);
+  border: 1px solid #e10600;
   padding: 6px 10px;
   border-radius: 6px;
   min-width: 100px;
@@ -163,8 +163,8 @@
 .input-dono {
   background: transparent;
   border: none;
-  border-bottom: 1px solid #0f0;
-  color: #0f0;
+  border-bottom: 1px solid #e10600;
+  color: #e10600;
   margin-left: 5px;
   font-size: 14px;
   outline: none;
@@ -176,7 +176,7 @@
   height: 200px;
   overflow-y: scroll;
   margin-bottom: 20px;
-  border: 1px solid #0f0;
+  border: 1px solid #e10600;
   border-radius: 6px;
   background-color: rgba(0, 0, 0, 0.6);
 }
@@ -192,12 +192,12 @@
 .tabela-itens td {
   padding: 8px 10px;
   text-align: center;
-  border: 1px solid #0f0;
+  border: 1px solid #e10600;
 }
 
 .tabela-itens th {
-  background-color: rgba(0, 255, 0, 0.1);
-  color: #0f0;
+  background-color: rgba(225, 6, 0, 0.1);
+  color: #e10600;
   font-weight: bold;
 }
 
@@ -276,7 +276,7 @@
 .encerrar-btn {
 
   color: white;
-  background-color:green;
+  background-color:#e10600;
 
 
 }

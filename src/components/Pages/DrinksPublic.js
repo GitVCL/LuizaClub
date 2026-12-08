@@ -26,7 +26,7 @@ function bonusPetiscoValor(drink) {
   return countBonusPetisco(drink) * 20;
 }
 
-function temPgCasa(drink) {
+function pgCasaAtivo(drink) {
   const itens = Array.isArray(drink.itens) ? drink.itens : [];
   return itens.some((i) => i.descricao === 'pg casa');
 }
@@ -122,7 +122,7 @@ function DrinksPublic() {
             >
               Atualizar
             </button>
-            <span className="badge" style={{ background: 'rgba(0,255,0,0.15)', border: '1px solid rgba(0,255,0,0.35)', color: '#00ff00' }}>
+            <span className="badge" style={{ background: 'rgba(225,6,0,0.15)', border: '1px solid rgba(225,6,0,0.35)', color: '#e10600' }}>
               Somente leitura
             </span>
           </div>
@@ -144,7 +144,6 @@ function DrinksPublic() {
           {filtrada.map((d) => {
             const qtdBonus = countBonusPetisco(d);
             const valorBonus = bonusPetiscoValor(d);
-            const qtdPgCasa = temPgCasa(d) ? 'OK' : 'OFF';
             const consumo = totalConsumo(d);
             const saldo = saldoLiquido(d);
             const itensConsumo = (Array.isArray(d.itens)
@@ -153,9 +152,16 @@ function DrinksPublic() {
             const progresso = Math.min(100, Math.round(((d.quantidade || 0) / Math.max(1, d.meta || 20)) * 100));
 
             return (
-              <div key={d.id} className="card fade-in" style={{ borderColor: 'rgba(0,255,0,0.25)' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <div style={{ color: 'white', fontWeight: 'bold', fontSize: 16 }}>{d.funcionaria || '—'}</div>
+              <div key={d.id} className="card fade-in" style={{ borderColor: 'rgba(225,6,0,0.25)' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                    <span style={{ color: 'white', fontWeight: 'bold', fontSize: 16 }}>{d.funcionaria || '—'}</span>
+                    {pgCasaAtivo(d) && (
+                      <span style={{ background: 'rgba(221,180,95,0.12)', border: '1px solid #DDB45F', color: '#DDB45F', padding: '4px 8px', borderRadius: 8, fontSize: 11, fontWeight: 'bold' }}>
+                        PG CASA
+                      </span>
+                    )}
+                  </div>
                   <div style={{ color: '#aaa', fontSize: 12 }}>
                     {formatDate(d.periodoInicio)} — {formatDate(d.periodoFim)}
                   </div>
@@ -163,7 +169,7 @@ function DrinksPublic() {
 
                 {/* ============ BLOCO: DRINKS ============ */}
                 <div style={{ marginTop: 12 }}>
-                  <div style={{ color: '#00ff00', fontWeight: 'bold', fontSize: 13, marginBottom: 6 }}>
+                  <div style={{ color: '#e10600', fontWeight: 'bold', fontSize: 13, marginBottom: 6 }}>
                     🍹 Drinks
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
@@ -172,18 +178,18 @@ function DrinksPublic() {
                   </div>
 
                   <div style={{ marginTop: 8 }}>
-                    <div style={{ height: 10, background: 'rgba(0,255,0,0.1)', borderRadius: 999, overflow: 'hidden', border: '1px solid rgba(0,255,0,0.3)' }}>
+                    <div style={{ height: 10, background: 'rgba(225,6,0,0.1)', borderRadius: 999, overflow: 'hidden', border: '1px solid rgba(225,6,0,0.3)' }}>
                       <div style={{
                         width: `${progresso}%`,
                         height: '100%',
-                        background: 'linear-gradient(90deg, #00ff00, #00cc00)'
+                        background: 'linear-gradient(90deg, #e10600, #b00500)'
                       }} />
                     </div>
-                    <div style={{ color: '#00ff00', marginTop: 6, fontSize: 12 }}>Progresso: {progresso}%</div>
+                    <div style={{ color: '#e10600', marginTop: 6, fontSize: 12 }}>Progresso: {progresso}%</div>
                   </div>
 
                   <div style={{ marginTop: 8, fontSize: 12, color: '#aaa' }}>
-                    Comissão estimada: <span style={{ color: '#00ff00', fontWeight: 'bold' }}>R$ {calcComissao(d.quantidade, d.meta).toFixed(2)}</span>
+                    Comissão estimada: <span style={{ color: '#e10600', fontWeight: 'bold' }}>R$ {calcComissao(d.quantidade, d.meta).toFixed(2)}</span>
                   </div>
                 </div>
 
@@ -206,27 +212,6 @@ function DrinksPublic() {
                   <div style={{ marginTop: 4, fontSize: 12, color: '#aaa' }}>
                     Valor: <span style={{ color: '#ffc107', fontWeight: 'bold' }}>R$ {valorBonus.toFixed(2)}</span>
                     <span style={{ color: '#666', marginLeft: 6 }}>(R$ 20/unidade)</span>
-                  </div>
-                </div>
-
-                {/* ============ BLOCO: PG CASA ============ */}
-                <div style={{
-                  marginTop: 12,
-                  padding: '10px 12px',
-                  backgroundColor: 'rgba(79, 195, 247, 0.08)',
-                  border: '1px solid rgba(79, 195, 247, 0.35)',
-                  borderRadius: 8
-                }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <div style={{ color: '#4fc3f7', fontWeight: 'bold', fontSize: 13 }}>
-                      🏠 PG CASA
-                    </div>
-                    <div style={{ color: qtdPgCasa === 'OK' ? '#4fc3f7' : '#ff5c5c', fontWeight: 'bold', fontSize: 16 }}>
-                      {qtdPgCasa}
-                    </div>
-                  </div>
-                  <div style={{ marginTop: 4, fontSize: 12, color: '#666' }}>
-                    Informativo (não altera o saldo)
                   </div>
                 </div>
 
@@ -338,9 +323,9 @@ function DrinksPublic() {
                 padding: '10px 12px',
                 backgroundColor: 'rgba(0,0,0,0.3)',
                 borderRadius: 8,
-                border: '1px solid rgba(0,255,0,0.2)'
+                border: '1px solid rgba(225,6,0,0.2)'
               }}>
-                <div style={{ color: '#00ff00', fontWeight: 'bold', fontSize: 12 }}>Bônus Petisco Total</div>
+                <div style={{ color: '#e10600', fontWeight: 'bold', fontSize: 12 }}>Bônus Petisco Total</div>
                 <div style={{ color: 'white', fontWeight: 'bold', fontSize: 16, marginTop: 4 }}>
                   {totalBonusGeral} un.
                 </div>

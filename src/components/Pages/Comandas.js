@@ -720,7 +720,7 @@ const excluirComandaConfirmada = async () => {
             gap: '10px',
             flexWrap: 'wrap'
           }}>
-            <label style={{ color: '#00ff00', fontWeight: 'bold' }}>
+            <label style={{ color: '#e10600', fontWeight: 'bold' }}>
               QUAL NÚMERO DA COMANDA:
             </label>
             <input
@@ -731,13 +731,13 @@ const excluirComandaConfirmada = async () => {
               style={{
                 padding: '8px 12px',
                 borderRadius: '8px',
-                border: '2px solid #00ff00',
+                border: '2px solid #e10600',
                 backgroundColor: 'rgba(0, 0, 0, 0.7)',
-                color: '#00ff00',
+                color: '#e10600',
                 minWidth: '120px'
               }}
             />
-            <label style={{ color: '#00ff00', fontWeight: 'bold' }}>
+            <label style={{ color: '#e10600', fontWeight: 'bold' }}>
               NOME DO GARÇOM:
             </label>
             <input
@@ -748,13 +748,13 @@ const excluirComandaConfirmada = async () => {
               style={{
                 padding: '8px 12px',
                 borderRadius: '8px',
-                border: '2px solid #00ff00',
+                border: '2px solid #e10600',
                 backgroundColor: 'rgba(0, 0, 0, 0.7)',
-                color: '#00ff00',
+                color: '#e10600',
                 minWidth: '160px'
               }}
             />
-            <label style={{ color: '#00ff00', fontWeight: 'bold' }}>
+            <label style={{ color: '#e10600', fontWeight: 'bold' }}>
               DONO (CLIENTE):
             </label>
             <input
@@ -765,9 +765,9 @@ const excluirComandaConfirmada = async () => {
               style={{
                 padding: '8px 12px',
                 borderRadius: '8px',
-                border: '2px solid #00ff00',
+                border: '2px solid #e10600',
                 backgroundColor: 'rgba(0, 0, 0, 0.7)',
-                color: '#00ff00',
+                color: '#e10600',
                 minWidth: '160px'
               }}
             />
@@ -809,7 +809,7 @@ const excluirComandaConfirmada = async () => {
             <h3 style={{ 
               margin: '0 0 15px', 
               fontSize: '20px',
-              color: '#00ff00'
+              color: '#e10600'
             }}>
               {c.nome}
             </h3>
@@ -854,7 +854,7 @@ const excluirComandaConfirmada = async () => {
             overflow: 'auto',
             padding: '20px',
             backgroundColor: '#1a1a2e',
-            border: '2px solid #00ff00',
+            border: '2px solid #e10600',
             borderRadius: '12px'
           }}>
             {/* Header da Comanda */}
@@ -864,12 +864,12 @@ const excluirComandaConfirmada = async () => {
               alignItems: 'center',
               marginBottom: '25px',
               paddingBottom: '15px',
-              borderBottom: '2px solid #00ff00'
+              borderBottom: '2px solid #e10600'
             }}>
               <div>
                 <h2 style={{ 
                   margin: 0, 
-                  color: '#00ff00', 
+                  color: '#e10600', 
                   fontSize: 'clamp(20px, 4vw, 28px)',
                   fontWeight: 'bold'
                 }}>
@@ -910,12 +910,12 @@ const excluirComandaConfirmada = async () => {
             <div style={{
               marginBottom: '25px',
               padding: '20px',
-              backgroundColor: 'rgba(0, 255, 0, 0.1)',
+              backgroundColor: 'rgba(225, 6, 0, 0.1)',
               borderRadius: '8px',
-              border: '1px solid rgba(0, 255, 0, 0.3)'
+              border: '1px solid rgba(225, 6, 0, 0.3)'
             }}>
               <label style={{ 
-                color: '#00ff00', 
+                color: '#e10600', 
                 fontWeight: 'bold',
                 marginBottom: '12px',
                 display: 'block',
@@ -944,7 +944,7 @@ const excluirComandaConfirmada = async () => {
                 gap: '10px'
               }}>
                 <span style={{ 
-                  color: '#00ff00', 
+                  color: '#e10600', 
                   fontWeight: 'bold',
                   fontSize: '18px'
                 }}>
@@ -966,7 +966,7 @@ const excluirComandaConfirmada = async () => {
               overflowX: 'auto',
               backgroundColor: 'rgba(0, 0, 0, 0.2)',
               borderRadius: '8px',
-              border: '1px solid rgba(0, 255, 0, 0.3)'
+              border: '1px solid rgba(225, 6, 0, 0.3)'
             }}>
               {window.innerWidth <= 768 ? (
                 // Layout Mobile - Cards
@@ -977,10 +977,10 @@ const excluirComandaConfirmada = async () => {
                       padding: '15px',
                       marginBottom: '15px',
                       borderRadius: '8px',
-                      border: '1px solid rgba(0, 255, 0, 0.2)'
+                      border: '1px solid rgba(225, 6, 0, 0.2)'
                     }}>
                       <div style={{ 
-                        color: '#00ff00', 
+                        color: '#e10600', 
                         fontWeight: 'bold', 
                         marginBottom: '10px',
                         fontSize: '16px'
@@ -1013,7 +1013,7 @@ const excluirComandaConfirmada = async () => {
                         <button 
                           onClick={() => adicionarQuantidade(idx)}
                           style={{
-                            background: '#28a745',
+                            background: '#e10600',
                             color: 'white',
                             border: 'none',
                             borderRadius: '6px',
@@ -1066,49 +1066,49 @@ const excluirComandaConfirmada = async () => {
                   fontSize: '14px'
                 }}>
                   <thead>
-                    <tr style={{ backgroundColor: 'rgba(0, 255, 0, 0.1)' }}>
+                    <tr style={{ backgroundColor: 'rgba(225, 6, 0, 0.1)' }}>
                       <th style={{ 
                         padding: '12px 8px', 
-                        color: '#00ff00', 
+                        color: '#e10600', 
                         fontWeight: 'bold',
                         textAlign: 'left',
-                        borderBottom: '2px solid #00ff00'
+                        borderBottom: '2px solid #e10600'
                       }}>
                         Descrição
                       </th>
                       <th style={{ 
                         padding: '12px 8px', 
-                        color: '#00ff00', 
+                        color: '#e10600', 
                         fontWeight: 'bold',
                         textAlign: 'center',
-                        borderBottom: '2px solid #00ff00'
+                        borderBottom: '2px solid #e10600'
                       }}>
                         Qtd.
                       </th>
                       <th style={{ 
                         padding: '12px 8px', 
-                        color: '#00ff00', 
+                        color: '#e10600', 
                         fontWeight: 'bold',
                         textAlign: 'right',
-                        borderBottom: '2px solid #00ff00'
+                        borderBottom: '2px solid #e10600'
                       }}>
                         Vr. Unitário
                       </th>
                       <th style={{ 
                         padding: '12px 8px', 
-                        color: '#00ff00', 
+                        color: '#e10600', 
                         fontWeight: 'bold',
                         textAlign: 'right',
-                        borderBottom: '2px solid #00ff00'
+                        borderBottom: '2px solid #e10600'
                       }}>
                         Total
                       </th>
                       <th style={{ 
                         padding: '12px 8px', 
-                        color: '#00ff00', 
+                        color: '#e10600', 
                         fontWeight: 'bold',
                         textAlign: 'center',
-                        borderBottom: '2px solid #00ff00'
+                        borderBottom: '2px solid #e10600'
                       }}>
                         Ações
                       </th>
@@ -1117,8 +1117,8 @@ const excluirComandaConfirmada = async () => {
                   <tbody>
                     {itens.map((item, idx) => (
                       <tr key={idx} style={{ 
-                        borderBottom: '1px solid rgba(0, 255, 0, 0.2)',
-                        '&:hover': { backgroundColor: 'rgba(0, 255, 0, 0.05)' }
+                        borderBottom: '1px solid rgba(225, 6, 0, 0.2)',
+                        '&:hover': { backgroundColor: 'rgba(225, 6, 0, 0.05)' }
                       }}>
                         <td style={{ 
                           padding: '12px 8px', 
@@ -1162,7 +1162,7 @@ const excluirComandaConfirmada = async () => {
                             <button 
                               onClick={() => adicionarQuantidade(idx)}
                               style={{
-                                background: '#28a745',
+                                background: '#e10600',
                                 color: 'white',
                                 border: 'none',
                                 borderRadius: '4px',
@@ -1271,7 +1271,7 @@ const excluirComandaConfirmada = async () => {
                 onClick={salvarEEncerrar}
                 style={{
                   padding: '12px 16px',
-                  backgroundColor: '#28a745',
+                  backgroundColor: '#e10600',
                   color: 'white',
                   border: 'none',
                   borderRadius: '8px',
@@ -1346,8 +1346,8 @@ const excluirComandaConfirmada = async () => {
               </div>
             </div>
 
-            <div style={{ marginBottom: 12, padding: '10px 12px', backgroundColor: 'rgba(0, 255, 0, 0.08)', borderRadius: '6px', border: '1px solid rgba(0, 255, 0, 0.3)', color: '#aaa', fontSize: '13px' }}>
-              ⚠️ Informe um período (Data Início e/ou Data Fim) e clique em <strong style={{color:'#00ff00'}}>BUSCAR</strong> para carregar as comandas finalizadas do período.
+            <div style={{ marginBottom: 12, padding: '10px 12px', backgroundColor: 'rgba(225, 6, 0, 0.08)', borderRadius: '6px', border: '1px solid rgba(225, 6, 0, 0.3)', color: '#aaa', fontSize: '13px' }}>
+              ⚠️ Informe um período (Data Início e/ou Data Fim) e clique em <strong style={{color:'#e10600'}}>BUSCAR</strong> para carregar as comandas finalizadas do período.
             </div>
 
             {/* Lista */}
@@ -1360,7 +1360,7 @@ const excluirComandaConfirmada = async () => {
                 return (
                   <>
                     {comandasFinalizadas.length > 0 && (
-                      <div style={{ marginBottom: 8, color: '#00ff00', fontWeight: 'bold' }}>
+                      <div style={{ marginBottom: 8, color: '#e10600', fontWeight: 'bold' }}>
                         Total encontrados: {filtrados.length}
                       </div>
                     )}
@@ -1387,7 +1387,7 @@ const excluirComandaConfirmada = async () => {
                               <div style={{ marginTop: 8, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
                                 <div>
                                   <p style={{ margin: 0 }}>Itens: <strong>{itensLista.length}</strong></p>
-                                  <p style={{ margin: 0 }}>Total: <strong style={{ color: '#00ff00' }}>R$ {(c.total || 0).toFixed(2)}</strong></p>
+                                  <p style={{ margin: 0 }}>Total: <strong style={{ color: '#e10600' }}>R$ {(c.total || 0).toFixed(2)}</strong></p>
                                 </div>
                                 <div style={{ textAlign: 'right' }}>
                                   <p style={{ margin: 0 }}>Encerrada em:</p>
@@ -1423,12 +1423,12 @@ const excluirComandaConfirmada = async () => {
                               </div>
 
                               {isExpanded && (
-                                <div style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid rgba(0, 255, 0, 0.3)' }}>
+                                <div style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid rgba(225, 6, 0, 0.3)' }}>
                                   <div style={{
                                     overflowX: 'auto',
                                     backgroundColor: 'rgba(0, 0, 0, 0.3)',
                                     borderRadius: '8px',
-                                    border: '1px solid rgba(0, 255, 0, 0.2)'
+                                    border: '1px solid rgba(225, 6, 0, 0.2)'
                                   }}>
                                     {window.innerWidth <= 768 ? (
                                       <div style={{ padding: '10px' }}>
@@ -1441,9 +1441,9 @@ const excluirComandaConfirmada = async () => {
                                               padding: '12px',
                                               marginBottom: '8px',
                                               borderRadius: '6px',
-                                              border: '1px solid rgba(0, 255, 0, 0.15)'
+                                              border: '1px solid rgba(225, 6, 0, 0.15)'
                                             }}>
-                                              <div style={{ color: '#00ff00', fontWeight: 'bold', marginBottom: '6px' }}>
+                                              <div style={{ color: '#e10600', fontWeight: 'bold', marginBottom: '6px' }}>
                                                 {item?.descricao || 'Item'}
                                                 {item?.comissionado && (
                                                   <span style={{ fontSize: '10px', backgroundColor: '#ffc107', color: '#000', padding: '2px 6px', borderRadius: '4px', marginLeft: '6px' }}>COM</span>
@@ -1457,7 +1457,7 @@ const excluirComandaConfirmada = async () => {
                                               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px', color: 'white', fontSize: '13px' }}>
                                                 <div><strong>Qtd:</strong> {item?.qtd || 0}</div>
                                                 <div><strong>Unit:</strong> R$ {Number(item?.valorUnit || 0).toFixed(2)}</div>
-                                                <div style={{ gridColumn: '1 / -1', color: '#00ff00', fontWeight: 'bold' }}>
+                                                <div style={{ gridColumn: '1 / -1', color: '#e10600', fontWeight: 'bold' }}>
                                                   Subtotal: R$ {((Number(item?.valorUnit || 0)) * (Number(item?.qtd || 0))).toFixed(2)}
                                                 </div>
                                               </div>
@@ -1468,11 +1468,11 @@ const excluirComandaConfirmada = async () => {
                                     ) : (
                                       <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
                                         <thead>
-                                          <tr style={{ backgroundColor: 'rgba(0, 255, 0, 0.08)' }}>
-                                            <th style={{ padding: '8px 10px', color: '#00ff00', fontWeight: 'bold', textAlign: 'left', borderBottom: '1px solid rgba(0, 255, 0, 0.3)' }}>Descrição</th>
-                                            <th style={{ padding: '8px 10px', color: '#00ff00', fontWeight: 'bold', textAlign: 'center', borderBottom: '1px solid rgba(0, 255, 0, 0.3)' }}>Qtd</th>
-                                            <th style={{ padding: '8px 10px', color: '#00ff00', fontWeight: 'bold', textAlign: 'right', borderBottom: '1px solid rgba(0, 255, 0, 0.3)' }}>V. Unit</th>
-                                            <th style={{ padding: '8px 10px', color: '#00ff00', fontWeight: 'bold', textAlign: 'right', borderBottom: '1px solid rgba(0, 255, 0, 0.3)' }}>Subtotal</th>
+                                          <tr style={{ backgroundColor: 'rgba(225, 6, 0, 0.08)' }}>
+                                            <th style={{ padding: '8px 10px', color: '#e10600', fontWeight: 'bold', textAlign: 'left', borderBottom: '1px solid rgba(225, 6, 0, 0.3)' }}>Descrição</th>
+                                            <th style={{ padding: '8px 10px', color: '#e10600', fontWeight: 'bold', textAlign: 'center', borderBottom: '1px solid rgba(225, 6, 0, 0.3)' }}>Qtd</th>
+                                            <th style={{ padding: '8px 10px', color: '#e10600', fontWeight: 'bold', textAlign: 'right', borderBottom: '1px solid rgba(225, 6, 0, 0.3)' }}>V. Unit</th>
+                                            <th style={{ padding: '8px 10px', color: '#e10600', fontWeight: 'bold', textAlign: 'right', borderBottom: '1px solid rgba(225, 6, 0, 0.3)' }}>Subtotal</th>
                                           </tr>
                                         </thead>
                                         <tbody>
@@ -1487,7 +1487,7 @@ const excluirComandaConfirmada = async () => {
                                               const unit = Number(item?.valorUnit || 0);
                                               const qtd = Number(item?.qtd || 0);
                                               return (
-                                                <tr key={idx} style={{ borderBottom: '1px solid rgba(0, 255, 0, 0.1)' }}>
+                                                <tr key={idx} style={{ borderBottom: '1px solid rgba(225, 6, 0, 0.1)' }}>
                                                   <td style={{ padding: '8px 10px', color: 'white' }}>
                                                     {item?.descricao || 'Item'}
                                                     {item?.comissionado && (
@@ -1501,7 +1501,7 @@ const excluirComandaConfirmada = async () => {
                                                   </td>
                                                   <td style={{ padding: '8px 10px', color: 'white', textAlign: 'center' }}>{qtd}</td>
                                                   <td style={{ padding: '8px 10px', color: 'white', textAlign: 'right' }}>R$ {unit.toFixed(2)}</td>
-                                                  <td style={{ padding: '8px 10px', color: '#00ff00', fontWeight: 'bold', textAlign: 'right' }}>R$ {(unit * qtd).toFixed(2)}</td>
+                                                  <td style={{ padding: '8px 10px', color: '#e10600', fontWeight: 'bold', textAlign: 'right' }}>R$ {(unit * qtd).toFixed(2)}</td>
                                                 </tr>
                                               );
                                             })
@@ -1515,15 +1515,15 @@ const excluirComandaConfirmada = async () => {
                                     <div style={{
                                       marginTop: 10,
                                       padding: '10px 12px',
-                                      backgroundColor: 'rgba(0, 255, 0, 0.08)',
-                                      border: '1px solid rgba(0, 255, 0, 0.3)',
+                                      backgroundColor: 'rgba(225, 6, 0, 0.08)',
+                                      border: '1px solid rgba(225, 6, 0, 0.3)',
                                       borderRadius: '6px',
                                       display: 'flex',
                                       justifyContent: 'space-between',
                                       alignItems: 'center'
                                     }}>
                                       <span style={{ color: 'white', fontWeight: 'bold' }}>Total Geral:</span>
-                                      <span style={{ color: '#00ff00', fontWeight: 'bold', fontSize: '16px' }}>
+                                      <span style={{ color: '#e10600', fontWeight: 'bold', fontSize: '16px' }}>
                                         R$ {(c.total || 0).toFixed(2)}
                                       </span>
                                     </div>
@@ -1557,20 +1557,20 @@ const excluirComandaConfirmada = async () => {
         }}>
           <div style={{
             backgroundColor: '#1a1a1a',
-            border: '2px solid #00ff00',
+            border: '2px solid #e10600',
             borderRadius: '15px',
             padding: '30px',
             width: '100%',
             maxWidth: '500px',
             textAlign: 'center',
-            boxShadow: '0 0 30px rgba(0, 255, 0, 0.2)'
+            boxShadow: '0 0 30px rgba(225, 6, 0, 0.2)'
           }}>
-            <h2 style={{ color: '#00ff00', marginBottom: '25px', fontSize: '24px' }}>
+            <h2 style={{ color: '#e10600', marginBottom: '25px', fontSize: '24px' }}>
               Quem está tomando?
             </h2>
             <p style={{ color: 'white', marginBottom: '20px', fontSize: '18px' }}>
               Selecione a funcionária para registrar a comissão:<br/>
-              <strong style={{ color: '#00ff00' }}>{pendingCommissionItem?.descricao}</strong>
+              <strong style={{ color: '#e10600' }}>{pendingCommissionItem?.descricao}</strong>
             </p>
 
             <div style={{
@@ -1588,17 +1588,17 @@ const excluirComandaConfirmada = async () => {
                     onClick={() => handleSelectGirlForCommission(girl)}
                     style={{
                       padding: '15px',
-                      backgroundColor: 'rgba(0, 255, 0, 0.1)',
-                      border: '1px solid #00ff00',
+                      backgroundColor: 'rgba(225, 6, 0, 0.1)',
+                      border: '1px solid #e10600',
                       borderRadius: '8px',
-                      color: '#00ff00',
+                      color: '#e10600',
                       cursor: 'pointer',
                       fontSize: '16px',
                       transition: '0.3s',
                       fontWeight: 'bold'
                     }}
-                    onMouseOver={(e) => e.target.style.backgroundColor = 'rgba(0, 255, 0, 0.3)'}
-                    onMouseOut={(e) => e.target.style.backgroundColor = 'rgba(0, 255, 0, 0.1)'}
+                    onMouseOver={(e) => e.target.style.backgroundColor = 'rgba(225, 6, 0, 0.3)'}
+                    onMouseOut={(e) => e.target.style.backgroundColor = 'rgba(225, 6, 0, 0.1)'}
                   >
                     {girl.funcionaria}
                   </button>
@@ -1647,15 +1647,15 @@ const excluirComandaConfirmada = async () => {
         }}>
           <div style={{
             backgroundColor: '#1a1a1a',
-            border: '2px solid #00ff00',
+            border: '2px solid #e10600',
             borderRadius: '15px',
             padding: '30px',
             width: '100%',
             maxWidth: '420px',
             textAlign: 'center',
-            boxShadow: '0 0 30px rgba(0, 255, 0, 0.2)'
+            boxShadow: '0 0 30px rgba(225, 6, 0, 0.2)'
           }}>
-            <h2 style={{ color: '#00ff00', marginBottom: '15px', fontSize: '22px' }}>
+            <h2 style={{ color: '#e10600', marginBottom: '15px', fontSize: '22px' }}>
               🔒 Senha necessária
             </h2>
             <p style={{ color: 'white', marginBottom: '20px', fontSize: '15px' }}>
@@ -1687,9 +1687,9 @@ const excluirComandaConfirmada = async () => {
                   boxSizing: 'border-box',
                   padding: '12px',
                   borderRadius: '8px',
-                  border: '2px solid #00ff00',
+                  border: '2px solid #e10600',
                   backgroundColor: 'rgba(0, 0, 0, 0.7)',
-                  color: '#00ff00',
+                  color: '#e10600',
                   fontSize: '18px',
                   textAlign: 'center',
                   letterSpacing: '4px'
@@ -1706,7 +1706,7 @@ const excluirComandaConfirmada = async () => {
                 onClick={validarSenhaCancelamento}
                 style={{
                   padding: '12px 30px',
-                  backgroundColor: '#00ff00',
+                  backgroundColor: '#e10600',
                   border: 'none',
                   color: '#000',
                   borderRadius: '8px',

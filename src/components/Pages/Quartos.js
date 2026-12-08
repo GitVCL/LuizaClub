@@ -54,7 +54,7 @@ function Cronometro({ inicio, tempo, status }) {
 
 function Quartos() {
   const [quartos, setQuartos] = useState([]);
-  const [form, setForm] = useState({ nome: '', tempo: '30 minutos', formaPagamento: '', quarto: '' });
+  const [form, setForm] = useState({ nome: '', tempo: '30 minutos', formaPagamento: '', quarto: '', pagouCasa: false });
   const [loading, setLoading] = useState(false);
   const [creating, setCreating] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
@@ -208,7 +208,21 @@ function Quartos() {
 
       const quartoCriado = await res.json();
       await carregar();
-      setForm({ nome: '', tempo: '30 minutos', formaPagamento: '', quarto: '' });
+      setForm({ nome: '', tempo: '30 minutos', formaPagamento: '', quarto: '', pagouCasa: false });
+
+      // Se a box "Pagando a casa" estiver marcada, registra o card na página Taxa
+      if (form.pagouCasa && quartoCriado?.nome) {
+        try {
+          await fetch(`${API_BASE}/api/taxas`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ nome: quartoCriado.nome, pagouCasa: true, userId })
+          });
+        } catch (e) {
+          console.error('Erro ao registrar na Taxa:', e);
+          alert('Quarto criado, mas não foi possível registrar na página Taxa.');
+        }
+      }
 
       // Abre a impressão automaticamente após a criação
       if (quartoCriado && typeof quartoCriado === 'object' && quartoCriado.id) {
@@ -396,6 +410,52 @@ function Quartos() {
                </option>
             </select>
           </div>
+          <div className="form-group">
+            <label className="form-label">Taxa de estadia e liberação</label>
+            <button
+              type="button"
+              onClick={() => setForm({ ...form, pagouCasa: !form.pagouCasa })}
+              aria-pressed={form.pagouCasa}
+              style={{
+                width: '100%',
+                boxSizing: 'border-box',
+                display: 'flex',
+                alignItems: 'center',
+                gap: 10,
+                padding: '10px 12px',
+                borderRadius: 8,
+                border: `2px solid ${form.pagouCasa ? '#00ff00' : '#555'}`,
+                backgroundColor: form.pagouCasa ? 'rgba(0, 255, 0, 0.12)' : 'transparent',
+                color: form.pagouCasa ? '#00ff00' : '#aaa',
+                cursor: 'pointer',
+                fontWeight: 'bold',
+                fontSize: 14,
+                textAlign: 'left',
+                transition: 'all 0.3s ease'
+              }}
+            >
+              <span
+                style={{
+                  width: 20,
+                  height: 20,
+                  flexShrink: 0,
+                  boxSizing: 'border-box',
+                  borderRadius: 4,
+                  border: `2px solid ${form.pagouCasa ? '#00ff00' : '#555'}`,
+                  backgroundColor: form.pagouCasa ? '#00ff00' : 'transparent',
+                  color: '#000',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  fontSize: 14,
+                  lineHeight: 1
+                }}
+              >
+                {form.pagouCasa ? '✓' : ''}
+              </span>
+              {form.pagouCasa ? 'Pagamento confirmado' : 'Confirmar pagamento'}
+            </button>
+          </div>
         </div>
         <div style={{ marginTop: 12 }}>
           <button className="btn-primary" onClick={criar} disabled={creating} aria-busy={creating}>
@@ -422,7 +482,7 @@ function Quartos() {
                   <h3 style={{ margin: 0 }}>{q.nome}</h3>
                   <p style={{ margin: 0, color: '#aaa' }}>{q.quarto || 'Sem quarto'}</p>
                 </div>
-                <span className="badge" style={{ backgroundColor: '#00ff00' }}>ativo</span>
+                <span className="badge" style={{ backgroundColor: '#e10600' }}>ativo</span>
               </div>
 
               <div style={{ marginTop: 12 }}>
@@ -491,8 +551,8 @@ function Quartos() {
               </div>
             </div>
 
-            <div style={{ marginTop: 12, padding: '10px 12px', backgroundColor: 'rgba(0, 255, 0, 0.08)', borderRadius: '6px', border: '1px solid rgba(0, 255, 0, 0.3)', color: '#aaa', fontSize: '13px' }}>
-              ⚠️ Informe um período (Data Início e/ou Data Fim) e clique em <strong style={{color:'#00ff00'}}>BUSCAR</strong> para carregar os quartos finalizados do período.
+            <div style={{ marginTop: 12, padding: '10px 12px', backgroundColor: 'rgba(225, 6, 0, 0.08)', borderRadius: '6px', border: '1px solid rgba(225, 6, 0, 0.3)', color: '#aaa', fontSize: '13px' }}>
+              ⚠️ Informe um período (Data Início e/ou Data Fim) e clique em <strong style={{color:'#e10600'}}>BUSCAR</strong> para carregar os quartos finalizados do período.
             </div>
 
             {finalizadosCarregando ? (
@@ -501,10 +561,10 @@ function Quartos() {
               <>
                 {finalizadosFiltrados.length > 0 && (
                   <>
-                    <div style={{ marginTop: 8, color: '#00ff00', fontWeight: 'bold' }}>
+                    <div style={{ marginTop: 8, color: '#e10600', fontWeight: 'bold' }}>
                       Total encontrados: {finalizadosFiltrados.length}
                     </div>
-                    <div style={{ marginTop: 4, color: '#00ff00', fontWeight: 'bold' }}>
+                    <div style={{ marginTop: 4, color: '#e10600', fontWeight: 'bold' }}>
                       Total faturado: R$ {totalFaturadoFinalizados.toFixed(2)}
                     </div>
                   </>

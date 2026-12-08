@@ -148,13 +148,13 @@ function Cardapio() {
       {/* Formulário de cadastro */}
       <div style={{ 
         backgroundColor: 'rgba(0, 0, 0, 0.7)',
-        border: '2px solid #00ff00',
+        border: '2px solid #e10600',
         borderRadius: '12px',
         padding: '25px',
         marginBottom: '30px'
       }}>
         <h2 style={{ 
-          color: '#00ff00', 
+          color: '#e10600', 
           marginBottom: '20px',
           fontSize: '22px'
         }}>
@@ -176,9 +176,9 @@ function Cardapio() {
             style={{
               padding: '12px',
               borderRadius: '8px',
-              border: '2px solid #00ff00',
+              border: '2px solid #e10600',
               backgroundColor: 'rgba(0, 0, 0, 0.8)',
-              color: '#00ff00',
+              color: '#e10600',
               fontSize: '16px'
             }}
           />
@@ -191,9 +191,9 @@ function Cardapio() {
             style={{
               padding: '12px',
               borderRadius: '8px',
-              border: '2px solid #00ff00',
+              border: '2px solid #e10600',
               backgroundColor: 'rgba(0, 0, 0, 0.8)',
-              color: '#00ff00',
+              color: '#e10600',
               fontSize: '16px'
             }}
           />
@@ -206,9 +206,9 @@ function Cardapio() {
             style={{
               padding: '12px',
               borderRadius: '8px',
-              border: '2px solid #00ff00',
+              border: '2px solid #e10600',
               backgroundColor: 'rgba(0, 0, 0, 0.8)',
-              color: '#00ff00',
+              color: '#e10600',
               fontSize: '16px'
             }}
           />
@@ -221,9 +221,9 @@ function Cardapio() {
             style={{
               padding: '12px',
               borderRadius: '8px',
-              border: '2px solid #00ff00',
+              border: '2px solid #e10600',
               backgroundColor: 'rgba(0, 0, 0, 0.8)',
-              color: '#00ff00',
+              color: '#e10600',
               fontSize: '16px'
             }}
           />
@@ -231,7 +231,7 @@ function Cardapio() {
             display: 'flex', 
             alignItems: 'center', 
             gap: '10px',
-            color: '#00ff00' 
+            color: '#e10600' 
           }}>
             <input
               type="checkbox"
@@ -268,10 +268,10 @@ function Cardapio() {
 
       {/* Título do estoque */}
       <h3 style={{ 
-        color: '#00ff00', 
+        color: '#e10600', 
         fontSize: '24px',
         marginBottom: '20px',
-        borderBottom: '2px solid #00ff00',
+        borderBottom: '2px solid #e10600',
         paddingBottom: '10px'
       }}>
         Estoque Atual
@@ -282,7 +282,7 @@ function Cardapio() {
         {Array.isArray(itens) && itens.map((item) => (
           <div key={item.id} className="card">
             <h3 style={{ 
-              color: '#00ff00', 
+              color: '#e10600', 
               marginBottom: '15px',
               fontSize: '18px'
             }}>
@@ -317,7 +317,7 @@ function Cardapio() {
             {Array.isArray(item.variantes) && item.variantes.length > 0 && (
               <div style={{ marginBottom: '15px' }}>
                 <label style={{ 
-                  color: '#00ff00', 
+                  color: '#e10600', 
                   fontWeight: 'bold',
                   display: 'block',
                   marginBottom: '8px'
@@ -338,7 +338,7 @@ function Cardapio() {
             <div style={{ display: 'flex', gap: '10px' }}>
               <button
                 style={{
-                  backgroundColor: '#00ff00',
+                  backgroundColor: '#e10600',
                   color: 'black',
                   border: 'none',
                   padding: '10px 15px',
@@ -350,8 +350,8 @@ function Cardapio() {
                   transition: 'all 0.3s ease'
                 }}
                 onClick={() => handleEditarItem(item)}
-                onMouseOver={(e) => e.target.style.backgroundColor = '#00cc00'}
-                onMouseOut={(e) => e.target.style.backgroundColor = '#00ff00'}
+                onMouseOver={(e) => e.target.style.backgroundColor = '#b00500'}
+                onMouseOut={(e) => e.target.style.backgroundColor = '#e10600'}
               >
                 ✏️ Editar
               </button>

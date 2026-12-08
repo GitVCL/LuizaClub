@@ -70,6 +70,7 @@ const ResponsiveLayout = ({ children, title }) => {
     // { path: '/finalizados', label: 'Finalizados', icon: '✅' }, // removido
     { path: '/drinks', label: 'Drinks', icon: '🍹' },
     { path: '/quartos', label: 'Quartos', icon: '🛏️' },
+    { path: '/taxa', label: 'Taxa', icon: '💰' },
     { path: '/', label: 'Logout', icon: '🚪' }
   ];
 
@@ -101,13 +102,14 @@ const ResponsiveLayout = ({ children, title }) => {
         <div style={{ 
           marginBottom: '30px', 
           textAlign: 'center',
-          borderBottom: '2px solid #00ff00',
+          borderBottom: '1px solid rgba(225, 6, 0, 0.35)',
           paddingBottom: '15px'
         }}>
           <h2 style={{ 
-            color: '#00ff00', 
+            color: '#ff3b30', 
             fontSize: '18px',
-            fontWeight: 'bold'
+            fontWeight: 'bold',
+            letterSpacing: '1px'
           }}>
             🚀 LUIZA CLUB
           </h2>
@@ -119,8 +121,9 @@ const ResponsiveLayout = ({ children, title }) => {
             key={item.path}
             onClick={() => handleNavigation(item.path)}
             style={{
-              backgroundColor: isActivePage(item.path) ? '#00ff00' : '#333',
-              color: isActivePage(item.path) ? '#000' : 'white',
+              backgroundColor: isActivePage(item.path) ? '#e10600' : '',
+              backgroundImage: isActivePage(item.path) ? 'linear-gradient(45deg, #e10600, #a80500)' : '',
+              color: isActivePage(item.path) ? '#fff' : 'rgba(255, 255, 255, 0.78)',
             }}
           >
             {item.icon} {item.label}
@@ -133,8 +136,9 @@ const ResponsiveLayout = ({ children, title }) => {
             key={item.path}
             onClick={() => handleNavigation(item.path)}
             style={{
-              backgroundColor: isActivePage(item.path) ? '#00ff00' : '#333',
-              color: isActivePage(item.path) ? '#000' : 'white',
+              backgroundColor: isActivePage(item.path) ? '#e10600' : '',
+              backgroundImage: isActivePage(item.path) ? 'linear-gradient(45deg, #e10600, #a80500)' : '',
+              color: isActivePage(item.path) ? '#fff' : 'rgba(255, 255, 255, 0.78)',
               fontSize: '16px',
               padding: '15px'
             }}
@@ -149,7 +153,7 @@ const ResponsiveLayout = ({ children, title }) => {
           title="Atualizar"
           style={{
             marginTop: 'auto',
-            backgroundColor: '#444',
+            backgroundColor: 'rgba(225, 6, 0, 0.12)',
             fontSize: '20px'
           }}
         >
@@ -162,15 +166,17 @@ const ResponsiveLayout = ({ children, title }) => {
         {title && (
           <header style={{ 
             marginBottom: '30px',
-            borderBottom: '2px solid #00ff00',
+            borderBottom: '1px solid rgba(225, 6, 0, 0.35)',
             paddingBottom: '15px'
           }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
               <h1 style={{ 
-                color: '#00ff00', 
+                color: '#ff3b30', 
                 fontSize: isMobile ? '24px' : '32px',
                 textAlign: isMobile ? 'center' : 'left',
-                margin: 0
+                margin: 0,
+                letterSpacing: '0.5px',
+                textShadow: '0 0 18px rgba(225, 6, 0, 0.45)'
               }}>
                 {title}
               </h1>

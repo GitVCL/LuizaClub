@@ -77,11 +77,11 @@ const ProductSearch = ({ produtos, onAddProduct }) => {
         display: 'flex',
         alignItems: 'center',
         backgroundColor: '#1f2937',
-        border: '2px solid #00ff00',
+        border: '2px solid #e10600',
         borderRadius: '8px',
         padding: '8px 12px'
       }}>
-        <Search size={20} style={{ color: '#00ff00', marginRight: '8px' }} />
+        <Search size={20} style={{ color: '#e10600', marginRight: '8px' }} />
         <input
           ref={searchRef}
           type="text"
@@ -94,7 +94,7 @@ const ProductSearch = ({ produtos, onAddProduct }) => {
             backgroundColor: 'transparent',
             border: 'none',
             outline: 'none',
-            color: '#00ff00',
+            color: '#e10600',
             fontSize: '16px',
             fontFamily: 'monospace'
           }}
@@ -105,7 +105,7 @@ const ProductSearch = ({ produtos, onAddProduct }) => {
             style={{
               backgroundColor: 'transparent',
               border: 'none',
-              color: '#00ff00',
+              color: '#e10600',
               cursor: 'pointer',
               padding: '4px',
               display: 'flex',
@@ -127,13 +127,13 @@ const ProductSearch = ({ produtos, onAddProduct }) => {
             left: 0,
             right: 0,
             backgroundColor: '#1f2937',
-            border: '2px solid #00ff00',
+            border: '2px solid #e10600',
             borderTop: 'none',
             borderRadius: '0 0 8px 8px',
             maxHeight: '300px',
             overflowY: 'auto',
             zIndex: 1000,
-            boxShadow: '0 4px 6px rgba(0, 255, 0, 0.1)'
+            boxShadow: '0 4px 6px rgba(225, 6, 0, 0.1)'
           }}
         >
           {filteredProducts.map((produto, index) => (
@@ -154,7 +154,7 @@ const ProductSearch = ({ produtos, onAddProduct }) => {
             >
               <div style={{ flex: 1 }}>
                 <div style={{ 
-                  color: '#00ff00', 
+                  color: '#e10600', 
                   fontWeight: 'bold',
                   fontFamily: 'monospace',
                   fontSize: '14px'
@@ -170,7 +170,7 @@ const ProductSearch = ({ produtos, onAddProduct }) => {
                 </div>
               </div>
               <div style={{
-                backgroundColor: '#00ff00',
+                backgroundColor: '#e10600',
                 color: '#1f2937',
                 borderRadius: '4px',
                 padding: '4px 8px',
@@ -196,7 +196,7 @@ const ProductSearch = ({ produtos, onAddProduct }) => {
             left: 0,
             right: 0,
             backgroundColor: '#1f2937',
-            border: '2px solid #00ff00',
+            border: '2px solid #e10600',
             borderTop: 'none',
             borderRadius: '0 0 8px 8px',
             padding: '16px',

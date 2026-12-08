@@ -324,7 +324,7 @@ function Relatorio() {
       {/* Seção de Totais */}
       <div style={{
         backgroundColor: 'rgba(0, 0, 0, 0.7)',
-        border: '2px solid #00ff00',
+        border: '2px solid #e10600',
         borderRadius: '12px',
         padding: '25px',
         marginBottom: '30px'
@@ -335,7 +335,7 @@ function Relatorio() {
           alignItems: 'center',
           marginBottom: '20px'
         }}>
-          <h4 style={{ color: '#00ff00', fontSize: '20px' }}>Comandas</h4>
+          <h4 style={{ color: '#e10600', fontSize: '20px' }}>Comandas</h4>
           <button
             className="btn-secondary"
             onClick={() => {
@@ -355,25 +355,25 @@ function Relatorio() {
 
         <div className="responsive-grid">
           <div className="card">
-            <h5 style={{ color: '#00ff00', marginBottom: '10px' }}>Hoje</h5>
+            <h5 style={{ color: '#e10600', marginBottom: '10px' }}>Hoje</h5>
             <p style={{ color: 'white', fontSize: '18px', fontWeight: 'bold' }}>
               R$ {mostrarTotais ? totais.comandas.hoje.toFixed(2) : '••••'}
             </p>
           </div>
           <div className="card">
-            <h5 style={{ color: '#00ff00', marginBottom: '10px' }}>Semana</h5>
+            <h5 style={{ color: '#e10600', marginBottom: '10px' }}>Semana</h5>
             <p style={{ color: 'white', fontSize: '18px', fontWeight: 'bold' }}>
               R$ {mostrarTotais ? totais.comandas.semana.toFixed(2) : '••••'}
             </p>
           </div>
           <div className="card">
-            <h5 style={{ color: '#00ff00', marginBottom: '10px' }}>Mês</h5>
+            <h5 style={{ color: '#e10600', marginBottom: '10px' }}>Mês</h5>
             <p style={{ color: 'white', fontSize: '18px', fontWeight: 'bold' }}>
               R$ {mostrarTotais ? totais.comandas.mes.toFixed(2) : '••••'}
             </p>
           </div>
           <div className="card">
-            <h5 style={{ color: '#00ff00', marginBottom: '10px' }}>Ano</h5>
+            <h5 style={{ color: '#e10600', marginBottom: '10px' }}>Ano</h5>
             <p style={{ color: 'white', fontSize: '18px', fontWeight: 'bold' }}>
               R$ {mostrarTotais ? totais.comandas.ano.toFixed(2) : '••••'}
             </p>
@@ -384,7 +384,7 @@ function Relatorio() {
       {/* Seção de Totais - Quartos */}
       <div style={{
         backgroundColor: 'rgba(0, 0, 0, 0.7)',
-        border: '2px solid #00ff00',
+        border: '2px solid #e10600',
         borderRadius: '12px',
         padding: '25px',
         marginBottom: '30px'
@@ -395,7 +395,7 @@ function Relatorio() {
           alignItems: 'center',
           marginBottom: '20px'
         }}>
-          <h4 style={{ color: '#00ff00', fontSize: '20px' }}>Quartos</h4>
+          <h4 style={{ color: '#e10600', fontSize: '20px' }}>Quartos</h4>
           <button
             className="btn-secondary"
             onClick={() => {
@@ -415,25 +415,25 @@ function Relatorio() {
 
         <div className="responsive-grid">
           <div className="card">
-            <h5 style={{ color: '#00ff00', marginBottom: '10px' }}>Hoje</h5>
+            <h5 style={{ color: '#e10600', marginBottom: '10px' }}>Hoje</h5>
             <p style={{ color: 'white', fontSize: '18px', fontWeight: 'bold' }}>
               R$ {mostrarTotaisQuartos ? totaisQuartos.hoje.toFixed(2) : '••••'}
             </p>
           </div>
           <div className="card">
-            <h5 style={{ color: '#00ff00', marginBottom: '10px' }}>Semana</h5>
+            <h5 style={{ color: '#e10600', marginBottom: '10px' }}>Semana</h5>
             <p style={{ color: 'white', fontSize: '18px', fontWeight: 'bold' }}>
               R$ {mostrarTotaisQuartos ? totaisQuartos.semana.toFixed(2) : '••••'}
             </p>
           </div>
           <div className="card">
-            <h5 style={{ color: '#00ff00', marginBottom: '10px' }}>Mês</h5>
+            <h5 style={{ color: '#e10600', marginBottom: '10px' }}>Mês</h5>
             <p style={{ color: 'white', fontSize: '18px', fontWeight: 'bold' }}>
               R$ {mostrarTotaisQuartos ? totaisQuartos.mes.toFixed(2) : '••••'}
             </p>
           </div>
           <div className="card">
-            <h5 style={{ color: '#00ff00', marginBottom: '10px' }}>Ano</h5>
+            <h5 style={{ color: '#e10600', marginBottom: '10px' }}>Ano</h5>
             <p style={{ color: 'white', fontSize: '18px', fontWeight: 'bold' }}>
               R$ {mostrarTotaisQuartos ? totaisQuartos.ano.toFixed(2) : '••••'}
             </p>
@@ -444,13 +444,13 @@ function Relatorio() {
       {/* Seção de Gráficos */}
       <div style={{
         backgroundColor: 'rgba(0, 0, 0, 0.7)',
-        border: '2px solid #00ff00',
+        border: '2px solid #e10600',
         borderRadius: '12px',
         padding: '25px',
         marginBottom: '30px'
       }}>
         <h3 style={{ 
-          color: '#00ff00', 
+          color: '#e10600', 
           marginBottom: '25px',
           fontSize: '22px'
         }}>
@@ -468,7 +468,7 @@ function Relatorio() {
             padding: '20px',
             textAlign: 'center'
           }}>
-            <h4 style={{ color: '#00ff00', marginBottom: '15px' }}>% Participação por Comanda</h4>
+            <h4 style={{ color: '#e10600', marginBottom: '15px' }}>% Participação por Comanda</h4>
             <PieChart width={300} height={300}>
               <Pie data={ultimas10Comandas} dataKey="total" nameKey="nome" outerRadius={100} label>
                 {ultimas10Comandas.map((_, i) => (
@@ -485,7 +485,7 @@ function Relatorio() {
             padding: '20px',
             textAlign: 'center'
           }}>
-            <h4 style={{ color: '#00ff00', marginBottom: '15px' }}>Total por Comanda</h4>
+            <h4 style={{ color: '#e10600', marginBottom: '15px' }}>Total por Comanda</h4>
             <BarChart width={350} height={300} data={ultimas10Comandas}>
               <XAxis dataKey="nome" />
               <YAxis />
@@ -501,7 +501,7 @@ function Relatorio() {
             padding: '20px',
             textAlign: 'center'
           }}>
-            <h4 style={{ color: '#00ff00', marginBottom: '15px' }}>Área Total (Comandas)</h4>
+            <h4 style={{ color: '#e10600', marginBottom: '15px' }}>Área Total (Comandas)</h4>
             <AreaChart width={350} height={300} data={ultimas10Comandas}>
               <CartesianGrid strokeDasharray="3 3" />
               <XAxis dataKey="nome" />
@@ -516,12 +516,12 @@ function Relatorio() {
       {/* Top 5 Produtos Mais Vendidos */}
       <div style={{
         backgroundColor: 'rgba(0, 0, 0, 0.7)',
-        border: '2px solid #00ff00',
+        border: '2px solid #e10600',
         borderRadius: '12px',
         padding: '25px',
         marginBottom: '30px'
       }}>
-        <h3 style={{ color: '#00ff00', marginBottom: '20px', fontSize: '22px' }}>
+        <h3 style={{ color: '#e10600', marginBottom: '20px', fontSize: '22px' }}>
           Top 5 Produtos Mais Vendidos
         </h3>
         {topProdutos.length === 0 ? (
@@ -530,9 +530,9 @@ function Relatorio() {
           <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '12px' }}>
             {topProdutos.map((p, idx) => (
               <div key={p.nome} className="card" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                <div style={{ color: '#00ff00', fontWeight: 'bold' }}>#{idx + 1}</div>
+                <div style={{ color: '#e10600', fontWeight: 'bold' }}>#{idx + 1}</div>
                 <div style={{ color: 'white', fontWeight: 'bold' }}>{p.nome}</div>
-                <div style={{ color: '#00ff00' }}>{p.qtd}</div>
+                <div style={{ color: '#e10600' }}>{p.qtd}</div>
               </div>
             ))}
           </div>
@@ -542,12 +542,12 @@ function Relatorio() {
       {/* Seção de Busca por Período */}
       <div style={{
         backgroundColor: 'rgba(0, 0, 0, 0.7)',
-        border: '2px solid #00ff00',
+        border: '2px solid #e10600',
         borderRadius: '12px',
         padding: '25px'
       }}>
         <h3 style={{ 
-          color: '#00ff00', 
+          color: '#e10600', 
           marginBottom: '20px',
           fontSize: '20px'
         }}>
@@ -561,7 +561,7 @@ function Relatorio() {
           alignItems: 'center'
         }}>
           <div>
-            <label style={{ color: '#00ff00', fontSize: '14px', marginBottom: '5px', display: 'block' }}>Data Início:</label>
+            <label style={{ color: '#e10600', fontSize: '14px', marginBottom: '5px', display: 'block' }}>Data Início:</label>
             <input 
               type="date" 
               value={dataInicio} 
@@ -569,18 +569,18 @@ function Relatorio() {
               style={{
                  padding: '12px',
                  borderRadius: '8px',
-                 border: '2px solid #00ff00',
+                 border: '2px solid #e10600',
                  backgroundColor: 'rgba(0, 0, 0, 0.9)',
-                 color: '#00ff00',
+                 color: '#e10600',
                  fontSize: '16px',
                  width: '100%',
-                 boxShadow: '0 2px 8px rgba(0, 255, 0, 0.2)',
+                 boxShadow: '0 2px 8px rgba(225, 6, 0, 0.2)',
                  transition: 'all 0.3s ease'
                }}
             />
           </div>
           <div>
-            <label style={{ color: '#00ff00', fontSize: '14px', marginBottom: '5px', display: 'block' }}>Hora Início:</label>
+            <label style={{ color: '#e10600', fontSize: '14px', marginBottom: '5px', display: 'block' }}>Hora Início:</label>
             <input 
               type="time" 
               value={horaInicio} 
@@ -588,18 +588,18 @@ function Relatorio() {
               style={{
                  padding: '12px',
                  borderRadius: '8px',
-                 border: '2px solid #00ff00',
+                 border: '2px solid #e10600',
                  backgroundColor: 'rgba(0, 0, 0, 0.9)',
-                 color: '#00ff00',
+                 color: '#e10600',
                  fontSize: '16px',
                  width: '100%',
-                 boxShadow: '0 2px 8px rgba(0, 255, 0, 0.2)',
+                 boxShadow: '0 2px 8px rgba(225, 6, 0, 0.2)',
                  transition: 'all 0.3s ease'
                }}
             />
           </div>
           <div>
-            <label style={{ color: '#00ff00', fontSize: '14px', marginBottom: '5px', display: 'block' }}>Data Fim:</label>
+            <label style={{ color: '#e10600', fontSize: '14px', marginBottom: '5px', display: 'block' }}>Data Fim:</label>
             <input 
               type="date" 
               value={dataFim} 
@@ -607,18 +607,18 @@ function Relatorio() {
               style={{
                  padding: '12px',
                  borderRadius: '8px',
-                 border: '2px solid #00ff00',
+                 border: '2px solid #e10600',
                  backgroundColor: 'rgba(0, 0, 0, 0.9)',
-                 color: '#00ff00',
+                 color: '#e10600',
                  fontSize: '16px',
                  width: '100%',
-                 boxShadow: '0 2px 8px rgba(0, 255, 0, 0.2)',
+                 boxShadow: '0 2px 8px rgba(225, 6, 0, 0.2)',
                  transition: 'all 0.3s ease'
                }}
             />
           </div>
           <div>
-            <label style={{ color: '#00ff00', fontSize: '14px', marginBottom: '5px', display: 'block' }}>Hora Fim:</label>
+            <label style={{ color: '#e10600', fontSize: '14px', marginBottom: '5px', display: 'block' }}>Hora Fim:</label>
             <input 
               type="time" 
               value={horaFim} 
@@ -626,12 +626,12 @@ function Relatorio() {
               style={{
                  padding: '12px',
                  borderRadius: '8px',
-                 border: '2px solid #00ff00',
+                 border: '2px solid #e10600',
                  backgroundColor: 'rgba(0, 0, 0, 0.9)',
-                 color: '#00ff00',
+                 color: '#e10600',
                  fontSize: '16px',
                  width: '100%',
-                 boxShadow: '0 2px 8px rgba(0, 255, 0, 0.2)',
+                 boxShadow: '0 2px 8px rgba(225, 6, 0, 0.2)',
                  transition: 'all 0.3s ease'
                }}
             />
@@ -644,27 +644,27 @@ function Relatorio() {
                  width: '100%',
                  padding: '15px 20px',
                  marginTop: '24px',
-                 backgroundColor: '#00ff00',
+                 backgroundColor: '#e10600',
                  color: '#000000',
-                 border: '3px solid #00ff00',
+                 border: '3px solid #e10600',
                  borderRadius: '10px',
                  fontSize: '18px',
                  fontWeight: 'bold',
                  cursor: 'pointer',
                  transition: 'all 0.3s ease',
-                 boxShadow: '0 4px 15px rgba(0, 255, 0, 0.3)',
+                 boxShadow: '0 4px 15px rgba(225, 6, 0, 0.3)',
                  textTransform: 'uppercase',
                  letterSpacing: '1px'
                }}
                onMouseEnter={(e) => {
-                 e.target.style.backgroundColor = '#00cc00';
+                 e.target.style.backgroundColor = '#b00500';
                  e.target.style.transform = 'translateY(-2px)';
-                 e.target.style.boxShadow = '0 6px 20px rgba(0, 255, 0, 0.5)';
+                 e.target.style.boxShadow = '0 6px 20px rgba(225, 6, 0, 0.5)';
                }}
                onMouseLeave={(e) => {
-                 e.target.style.backgroundColor = '#00ff00';
+                 e.target.style.backgroundColor = '#e10600';
                  e.target.style.transform = 'translateY(0)';
-                 e.target.style.boxShadow = '0 4px 15px rgba(0, 255, 0, 0.3)';
+                 e.target.style.boxShadow = '0 4px 15px rgba(225, 6, 0, 0.3)';
                }}
              >
                🔍 Buscar Período
@@ -677,12 +677,12 @@ function Relatorio() {
             <div style={{
               marginTop: '20px',
               padding: '15px',
-              backgroundColor: 'rgba(0, 255, 0, 0.1)',
-              border: '1px solid #00ff00',
+              backgroundColor: 'rgba(225, 6, 0, 0.1)',
+              border: '1px solid #e10600',
               borderRadius: '8px',
               textAlign: 'center'
             }}>
-              <h4 style={{ color: '#00ff00', margin: 0, fontSize: '18px' }}>
+              <h4 style={{ color: '#e10600', margin: 0, fontSize: '18px' }}>
                 Período Selecionado: R$ {totalPorPeriodo.toFixed(2)}
               </h4>
               <p style={{ color: 'white', margin: '8px 0 0', fontSize: '14px' }}>
@@ -692,7 +692,7 @@ function Relatorio() {
 
             {comandasPorPeriodo.length > 0 && (
               <div style={{ marginTop: '20px' }}>
-                <h4 style={{ color: '#00ff00', marginBottom: '12px', fontSize: '16px' }}>
+                <h4 style={{ color: '#e10600', marginBottom: '12px', fontSize: '16px' }}>
                   Detalhamento por Comanda
                 </h4>
                 <div className="responsive-grid">
@@ -710,7 +710,7 @@ function Relatorio() {
                             )}
                           </div>
                           <span style={{
-                            backgroundColor: '#28a745',
+                            backgroundColor: '#e10600',
                             color: 'white',
                             fontSize: '11px',
                             padding: '3px 8px',
@@ -723,7 +723,7 @@ function Relatorio() {
                         <div style={{ marginTop: 8, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', fontSize: '13px' }}>
                           <div>
                             <p style={{ margin: 0 }}>Itens: <strong>{itensLista.length}</strong></p>
-                            <p style={{ margin: 0 }}>Total: <strong style={{ color: '#00ff00' }}>R$ {(c.total || 0).toFixed(2)}</strong></p>
+                            <p style={{ margin: 0 }}>Total: <strong style={{ color: '#e10600' }}>R$ {(c.total || 0).toFixed(2)}</strong></p>
                           </div>
                           <div style={{ textAlign: 'right' }}>
                             <p style={{ margin: 0, color: '#aaa' }}>Encerrada:</p>
@@ -760,20 +760,20 @@ function Relatorio() {
                         </div>
 
                         {isExpanded && (
-                          <div style={{ marginTop: 10, paddingTop: 10, borderTop: '1px solid rgba(0, 255, 0, 0.3)' }}>
+                          <div style={{ marginTop: 10, paddingTop: 10, borderTop: '1px solid rgba(225, 6, 0, 0.3)' }}>
                             <div style={{
                               overflowX: 'auto',
                               backgroundColor: 'rgba(0, 0, 0, 0.3)',
                               borderRadius: '6px',
-                              border: '1px solid rgba(0, 255, 0, 0.2)'
+                              border: '1px solid rgba(225, 6, 0, 0.2)'
                             }}>
                               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px' }}>
                                 <thead>
-                                  <tr style={{ backgroundColor: 'rgba(0, 255, 0, 0.08)' }}>
-                                    <th style={{ padding: '6px 8px', color: '#00ff00', fontWeight: 'bold', textAlign: 'left', borderBottom: '1px solid rgba(0, 255, 0, 0.3)' }}>Descrição</th>
-                                    <th style={{ padding: '6px 8px', color: '#00ff00', fontWeight: 'bold', textAlign: 'center', borderBottom: '1px solid rgba(0, 255, 0, 0.3)' }}>Qtd</th>
-                                    <th style={{ padding: '6px 8px', color: '#00ff00', fontWeight: 'bold', textAlign: 'right', borderBottom: '1px solid rgba(0, 255, 0, 0.3)' }}>Unit</th>
-                                    <th style={{ padding: '6px 8px', color: '#00ff00', fontWeight: 'bold', textAlign: 'right', borderBottom: '1px solid rgba(0, 255, 0, 0.3)' }}>Sub</th>
+                                  <tr style={{ backgroundColor: 'rgba(225, 6, 0, 0.08)' }}>
+                                    <th style={{ padding: '6px 8px', color: '#e10600', fontWeight: 'bold', textAlign: 'left', borderBottom: '1px solid rgba(225, 6, 0, 0.3)' }}>Descrição</th>
+                                    <th style={{ padding: '6px 8px', color: '#e10600', fontWeight: 'bold', textAlign: 'center', borderBottom: '1px solid rgba(225, 6, 0, 0.3)' }}>Qtd</th>
+                                    <th style={{ padding: '6px 8px', color: '#e10600', fontWeight: 'bold', textAlign: 'right', borderBottom: '1px solid rgba(225, 6, 0, 0.3)' }}>Unit</th>
+                                    <th style={{ padding: '6px 8px', color: '#e10600', fontWeight: 'bold', textAlign: 'right', borderBottom: '1px solid rgba(225, 6, 0, 0.3)' }}>Sub</th>
                                   </tr>
                                 </thead>
                                 <tbody>
@@ -788,7 +788,7 @@ function Relatorio() {
                                       const unit = Number(item?.valorUnit || 0);
                                       const qtd = Number(item?.qtd || 0);
                                       return (
-                                        <tr key={idx} style={{ borderBottom: '1px solid rgba(0, 255, 0, 0.1)' }}>
+                                        <tr key={idx} style={{ borderBottom: '1px solid rgba(225, 6, 0, 0.1)' }}>
                                           <td style={{ padding: '6px 8px', color: 'white' }}>
                                             {item?.descricao || 'Item'}
                                             {item?.comissionado && (
@@ -797,7 +797,7 @@ function Relatorio() {
                                           </td>
                                           <td style={{ padding: '6px 8px', color: 'white', textAlign: 'center' }}>{qtd}</td>
                                           <td style={{ padding: '6px 8px', color: 'white', textAlign: 'right' }}>{unit.toFixed(2)}</td>
-                                          <td style={{ padding: '6px 8px', color: '#00ff00', fontWeight: 'bold', textAlign: 'right' }}>{(unit * qtd).toFixed(2)}</td>
+                                          <td style={{ padding: '6px 8px', color: '#e10600', fontWeight: 'bold', textAlign: 'right' }}>{(unit * qtd).toFixed(2)}</td>
                                         </tr>
                                       );
                                     })

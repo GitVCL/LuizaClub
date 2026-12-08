@@ -4,6 +4,8 @@ import ResponsiveLayout from '../Layout/ResponsiveLayout';
 import ProductSearch from '../ProductSearch';
 import '../Layout/GlobalLayout.css';
 
+const SENHA_RESET = '202030';
+
 function Drinks() {
   const navigate = useNavigate();
   const userId = localStorage.getItem('userId');
@@ -22,6 +24,9 @@ function Drinks() {
   const [produtos, setProdutos] = useState([]);
   const [errorMsg, setErrorMsg] = useState('');
   const [drinkAberta, setDrinkAberta] = useState(null);
+  const [resetModal, setResetModal] = useState(false);
+  const [senhaInput, setSenhaInput] = useState('');
+  const [senhaErro, setSenhaErro] = useState('');
   const [form, setForm] = useState({
     funcionaria: '',
     quantidade: 0,
@@ -164,6 +169,37 @@ function Drinks() {
     }
   }
 
+  function abrirReset() {
+    setSenhaInput('');
+    setSenhaErro('');
+    setResetModal(true);
+  }
+
+  async function confirmarReset() {
+    if (senhaInput !== SENHA_RESET) {
+      setSenhaErro('Senha incorreta. Tente novamente.');
+      setSenhaInput('');
+      return;
+    }
+
+    try {
+      const res = await fetch(
+        `${process.env.REACT_APP_API_BASE_URL || 'http://localhost:3000'}/api/drinks/reset/${userId}`,
+        { method: 'DELETE' }
+      );
+      if (!res.ok) throw new Error('Erro ao resetar');
+
+      setResetModal(false);
+      setSenhaInput('');
+      setSenhaErro('');
+      setDrinkAberta(null);
+      await carregar();
+    } catch (err) {
+      console.error(err);
+      alert('Erro ao resetar registros');
+    }
+  }
+
   function adicionarProdutoAoRegistro(drink, produto) {
     const itens = Array.isArray(drink.itens) ? [...drink.itens] : [];
     const existente = itens.find((i) => i.descricao === produto.nome);
@@ -199,13 +235,18 @@ function Drinks() {
     editarRegistro(drink.id, 'itens', itens);
   }
 
+  function pgCasaAtivo(drink) {
+    const itens = Array.isArray(drink.itens) ? drink.itens : [];
+    return itens.some((i) => i.descricao === 'pg casa');
+  }
+
   function togglePgCasa(drink) {
     const itens = Array.isArray(drink.itens) ? [...drink.itens] : [];
     const idx = itens.findIndex((i) => i.descricao === 'pg casa');
     if (idx >= 0) {
-      itens.splice(idx, 1); // OFF
+      itens.splice(idx, 1);
     } else {
-      itens.push({ descricao: 'pg casa', qtd: 1, valorUnit: 0 }); // OK
+      itens.push({ descricao: 'pg casa', qtd: 1, valorUnit: 0 });
     }
     editarRegistro(drink.id, 'itens', itens);
   }
@@ -248,11 +289,6 @@ function Drinks() {
     return countBonusPetisco(drink) * 20; // R$20 por bônus
   }
 
-  function temPgCasa(drink) {
-    const itens = Array.isArray(drink.itens) ? drink.itens : [];
-    return itens.some((i) => i.descricao === 'pg casa');
-  }
-
   function saldoLiquido(drink) {
     const comissao = calcComissao(drink.quantidade || 0, drink.meta || 20);
     const bonus = bonusPetiscoValor(drink);
@@ -293,21 +329,35 @@ function Drinks() {
             >
               Copiar link público
             </button>
+            <button
+              onClick={abrirReset}
+              style={{
+                padding: '12px 24px',
+                backgroundColor: '#dc3545',
+                color: 'white',
+                border: 'none',
+                borderRadius: 8,
+                cursor: 'pointer',
+                fontWeight: 'bold'
+              }}
+            >
+              Resetar
+            </button>
           </div>
         </div>
 
         <div className="responsive-grid">
-          <div className="card fade-in" style={{ borderColor: 'rgba(0,255,0,0.4)' }}>
-            <div style={{ color: '#00ff00', fontWeight: 'bold' }}>Total de Drinks</div>
+          <div className="card fade-in" style={{ borderColor: 'rgba(225,6,0,0.4)' }}>
+            <div style={{ color: '#e10600', fontWeight: 'bold' }}>Total de Drinks</div>
             <div style={{ color: 'white', fontSize: 26, fontWeight: 'bold' }}>{totalDrinks}</div>
           </div>
         </div>
 
         {/* Link público somente visualização (não afeta funcionalidades de quem está logado) */}
         {publicLink && (
-          <div className="card fade-in" style={{ marginTop: 12, borderColor: 'rgba(0,255,0,0.25)' }}>
+          <div className="card fade-in" style={{ marginTop: 12, borderColor: 'rgba(225,6,0,0.25)' }}>
             <div style={{ display: 'grid', gap: 8 }}>
-              <div style={{ color: '#00ff00', fontWeight: 'bold' }}>Link público (visualização)</div>
+              <div style={{ color: '#e10600', fontWeight: 'bold' }}>Link público (visualização)</div>
               <input className="form-input" value={publicLink} readOnly />
               <div style={{ display: 'flex', gap: 8 }}>
                 <button
@@ -387,7 +437,7 @@ function Drinks() {
             {lista.map((d) => (
               <div key={d.id} className="card fade-in">
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-                  <div style={{ color: '#00ff00', fontWeight: 'bold', fontSize: 18 }}>
+                  <div style={{ color: '#e10600', fontWeight: 'bold', fontSize: 18 }}>
                     {d.funcionaria || '---'}
                   </div>
                   <button className="btn-primary" onClick={() => abrirDrink(d)} style={{ minWidth: 100 }}>Abrir</button>
@@ -400,39 +450,41 @@ function Drinks() {
           <div className="modal-overlay" onClick={fecharDrink}>
             <div className="modal-content" onClick={(e) => e.stopPropagation()}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-                <h3 style={{ margin: 0, color: '#00ff00' }}>{drinkAberta.funcionaria || 'Drinks'}</h3>
+                <h3 style={{ margin: 0, color: '#e10600' }}>{drinkAberta.funcionaria || 'Drinks'}</h3>
                 <button className="btn-secondary" onClick={fecharDrink}>Fechar</button>
               </div>
 
               <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginBottom: 12 }}>
-                <span style={{ background: 'rgba(0,255,0,0.06)', border: '1px solid #00ff00', color: '#00ff00', padding: '6px 10px', borderRadius: 8 }}>
+                <span style={{ background: 'rgba(225,6,0,0.06)', border: '1px solid #e10600', color: '#e10600', padding: '6px 10px', borderRadius: 8 }}>
                   {new Date(drinkAberta.periodoInicio).toLocaleDateString()} — {new Date(drinkAberta.periodoFim).toLocaleDateString()}
                 </span>
-                <span style={{ background: 'rgba(0,255,0,0.06)', border: '1px solid #00ff00', color: '#00ff00', padding: '6px 10px', borderRadius: 8 }}>
+                <span style={{ background: 'rgba(225,6,0,0.06)', border: '1px solid #e10600', color: '#e10600', padding: '6px 10px', borderRadius: 8 }}>
                   Qtd: <strong>{drinkAberta.quantidade}</strong>
                 </span>
-                <span style={{ background: 'rgba(0,255,0,0.06)', border: '1px solid #00ff00', color: '#00ff00', padding: '6px 10px', borderRadius: 8 }}>
+                <span style={{ background: 'rgba(225,6,0,0.06)', border: '1px solid #e10600', color: '#e10600', padding: '6px 10px', borderRadius: 8 }}>
                   Bônus: <strong>{countBonusPetisco(drinkAberta)}</strong>
-                </span>
-                <span style={{ background: 'rgba(0,255,0,0.06)', border: '1px solid #00ff00', color: '#00ff00', padding: '6px 10px', borderRadius: 8 }}>
-                  PG CASA: <strong>{temPgCasa(drinkAberta) ? 'OK' : 'OFF'}</strong>
                 </span>
                 <span style={{ background: 'rgba(0,255,0,0.06)', border: '1px solid #00ff00', color: saldoLiquido(drinkAberta) >= 0 ? '#00ff00' : '#ff5c5c', padding: '6px 10px', borderRadius: 8 }}>
                   Saldo: <strong>R$ {saldoLiquido(drinkAberta).toFixed(2)}</strong>
                 </span>
+                {pgCasaAtivo(drinkAberta) && (
+                  <span style={{ background: 'rgba(221,180,95,0.12)', border: '1px solid #DDB45F', color: '#DDB45F', padding: '6px 10px', borderRadius: 8, fontWeight: 'bold' }}>
+                    PG CASA
+                  </span>
+                )}
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 16, marginBottom: 12 }}>
-                <div style={{ border: '1px solid rgba(0,255,0,0.25)', borderRadius: 12, padding: 12, background: 'rgba(0,255,0,0.06)' }}>
-                  <div style={{ color: '#00ff00', fontWeight: 'bold', marginBottom: 8 }}>Quantidade</div>
+                <div style={{ border: '1px solid rgba(225,6,0,0.25)', borderRadius: 12, padding: 12, background: 'rgba(225,6,0,0.06)' }}>
+                  <div style={{ color: '#e10600', fontWeight: 'bold', marginBottom: 8 }}>Quantidade</div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                     <span style={{ color: 'white', fontSize: 20, fontWeight: 'bold' }}>{drinkAberta.quantidade}</span>
                     <button className="btn-primary" onClick={() => addUm(drinkAberta.id)}>+1 drink</button>
                     <button className="btn-secondary" onClick={() => removeUm(drinkAberta.id)}>-1</button>
                   </div>
                 </div>
-                <div style={{ border: '1px solid rgba(0,255,0,0.25)', borderRadius: 12, padding: 12, background: 'rgba(0,255,0,0.06)' }}>
-                  <div style={{ color: '#00ff00', fontWeight: 'bold', marginBottom: 8 }}>Meta</div>
+                <div style={{ border: '1px solid rgba(225,6,0,0.25)', borderRadius: 12, padding: 12, background: 'rgba(225,6,0,0.06)' }}>
+                  <div style={{ color: '#e10600', fontWeight: 'bold', marginBottom: 8 }}>Meta</div>
                   <input
                     className="form-input"
                     type="number"
@@ -440,52 +492,60 @@ function Drinks() {
                     onChange={(e) => editarRegistro(drinkAberta.id, 'meta', parseInt(e.target.value || '0', 10))}
                   />
                   <div style={{ marginTop: 12 }}>
-                    <div style={{ height: 10, background: 'rgba(0,255,0,0.1)', borderRadius: 999, overflow: 'hidden', border: '1px solid rgba(0,255,0,0.3)' }}>
+                    <div style={{ height: 10, background: 'rgba(225,6,0,0.1)', borderRadius: 999, overflow: 'hidden', border: '1px solid rgba(225,6,0,0.3)' }}>
                       <div style={{
                         width: `${Math.min(100, Math.round((drinkAberta.quantidade / Math.max(1, drinkAberta.meta)) * 100))}%`,
                         height: '100%',
-                        background: 'linear-gradient(90deg, #00ff00, #00cc00)'
+                        background: 'linear-gradient(90deg, #e10600, #b00500)'
                       }} />
                     </div>
-                    <div style={{ color: '#00ff00', marginTop: 6, fontSize: 12 }}>Progresso: {Math.min(100, Math.round((drinkAberta.quantidade / Math.max(1, drinkAberta.meta)) * 100))}%</div>
+                    <div style={{ color: '#e10600', marginTop: 6, fontSize: 12 }}>Progresso: {Math.min(100, Math.round((drinkAberta.quantidade / Math.max(1, drinkAberta.meta)) * 100))}%</div>
                   </div>
                 </div>
-                <div style={{ border: '1px solid rgba(0,255,0,0.25)', borderRadius: 12, padding: 12, background: 'rgba(0,255,0,0.06)' }}>
-                  <div style={{ color: '#00ff00', fontWeight: 'bold', marginBottom: 8 }}>Bônus Petisco</div>
+                <div style={{ border: '1px solid rgba(225,6,0,0.25)', borderRadius: 12, padding: 12, background: 'rgba(225,6,0,0.06)' }}>
+                  <div style={{ color: '#e10600', fontWeight: 'bold', marginBottom: 8 }}>Bônus Petisco</div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                     <span style={{ color: 'white', fontSize: 20, fontWeight: 'bold' }}>{countBonusPetisco(drinkAberta)}</span>
                     <button className="btn-primary" onClick={() => addBonusPetisco(drinkAberta)}>+1</button>
                     <button className="btn-secondary" onClick={() => removeBonusPetisco(drinkAberta)}>-1</button>
                   </div>
                 </div>
-                <div style={{ border: '1px solid rgba(0,255,0,0.25)', borderRadius: 12, padding: 12, background: 'rgba(0,255,0,0.06)' }}>
-                  <div style={{ color: '#00ff00', fontWeight: 'bold', marginBottom: 8 }}>PG CASA</div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <span style={{ color: temPgCasa(drinkAberta) ? '#00ff00' : '#ff5c5c', fontSize: 20, fontWeight: 'bold' }}>
-                      {temPgCasa(drinkAberta) ? 'OK' : 'OFF'}
+                <div style={{
+                  border: `1px solid ${pgCasaAtivo(drinkAberta) ? 'rgba(221,180,95,0.6)' : 'rgba(221,180,95,0.25)'}`,
+                  borderRadius: 12,
+                  padding: 12,
+                  background: pgCasaAtivo(drinkAberta) ? 'rgba(221,180,95,0.12)' : 'rgba(221,180,95,0.05)'
+                }}>
+                  <div style={{ color: '#DDB45F', fontWeight: 'bold', marginBottom: 8 }}>PG CASA</div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                    <span style={{ color: '#DDB45F', fontSize: 14, fontWeight: 'bold' }}>
+                      {pgCasaAtivo(drinkAberta) ? 'Pagou a casa' : 'Não pagou'}
                     </span>
                     <button
-                      className={temPgCasa(drinkAberta) ? 'btn-secondary' : 'btn-primary'}
+                      className={pgCasaAtivo(drinkAberta) ? 'btn-secondary' : 'btn-primary'}
                       onClick={() => togglePgCasa(drinkAberta)}
                     >
-                      {temPgCasa(drinkAberta) ? 'Desativar' : 'Ativar'}
+                      {pgCasaAtivo(drinkAberta) ? 'Desmarcar' : 'Marcar PG CASA'}
                     </button>
+                  </div>
+                  <div style={{ color: '#aaa', fontSize: 12, marginTop: 6 }}>
+                    Apenas sinaliza que a funcionária pagou a casa.
                   </div>
                 </div>
               </div>
 
-              <div style={{ borderTop: '1px solid rgba(0,255,0,0.2)', paddingTop: 12 }}>
+              <div style={{ borderTop: '1px solid rgba(225,6,0,0.2)', paddingTop: 12 }}>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12 }}>
-                  <div style={{ border: '1px solid rgba(0,255,0,0.25)', borderRadius: 12, padding: 12 }}>
-                    <div style={{ color: '#00ff00', fontWeight: 'bold', marginBottom: 6 }}>Comissão</div>
+                  <div style={{ border: '1px solid rgba(225,6,0,0.25)', borderRadius: 12, padding: 12 }}>
+                    <div style={{ color: '#e10600', fontWeight: 'bold', marginBottom: 6 }}>Comissão</div>
                     <div style={{ color: 'white', fontSize: 18, fontWeight: 'bold' }}>R$ {calcComissao(drinkAberta.quantidade, drinkAberta.meta).toFixed(2)}</div>
                   </div>
-                  <div style={{ border: '1px solid rgba(0,255,0,0.25)', borderRadius: 12, padding: 12 }}>
-                    <div style={{ color: '#00ff00', fontWeight: 'bold', marginBottom: 6 }}>Bônus Petisco</div>
+                  <div style={{ border: '1px solid rgba(225,6,0,0.25)', borderRadius: 12, padding: 12 }}>
+                    <div style={{ color: '#e10600', fontWeight: 'bold', marginBottom: 6 }}>Bônus Petisco</div>
                     <div style={{ color: 'white', fontSize: 18 }}>Qtd: {countBonusPetisco(drinkAberta)} — R$ {bonusPetiscoValor(drinkAberta).toFixed(2)}</div>
                   </div>
-                  <div style={{ border: '1px solid rgba(0,255,0,0.25)', borderRadius: 12, padding: 12 }}>
-                    <div style={{ color: '#00ff00', fontWeight: 'bold', marginBottom: 6 }}>Consumo</div>
+                  <div style={{ border: '1px solid rgba(225,6,0,0.25)', borderRadius: 12, padding: 12 }}>
+                    <div style={{ color: '#e10600', fontWeight: 'bold', marginBottom: 6 }}>Consumo</div>
                     <div style={{ color: 'white', fontSize: 18 }}>R$ {totalConsumo(drinkAberta).toFixed(2)}</div>
                   </div>
                 </div>
@@ -503,12 +563,12 @@ function Drinks() {
               </div>
 
               <div style={{ marginTop: 15 }}>
-                <label style={{ color: '#00ff00', fontWeight: 'bold', marginBottom: 8, display: 'block' }}>Registrar consumo do cardápio:</label>
+                <label style={{ color: '#e10600', fontWeight: 'bold', marginBottom: 8, display: 'block' }}>Registrar consumo do cardápio:</label>
                 <ProductSearch produtos={produtos} onAddProduct={(produto) => adicionarProdutoAoRegistro(drinkAberta, produto)} />
               </div>
 
               <div style={{ marginTop: 12 }}>
-                <label style={{ color: '#00ff00', fontWeight: 'bold', marginBottom: 8, display: 'block' }}>Itens consumidos</label>
+                <label style={{ color: '#e10600', fontWeight: 'bold', marginBottom: 8, display: 'block' }}>Itens consumidos</label>
                 <div className="responsive-grid">
                   {(Array.isArray(drinkAberta.itens)
                     ? drinkAberta.itens
@@ -516,9 +576,9 @@ function Drinks() {
                         .filter(({ item }) => item.descricao !== 'bonus petisco' && item.descricao !== 'pg casa')
                     : []
                   ).map(({ item, idx }) => (
-                    <div key={idx} className="card fade-in" style={{ borderColor: 'rgba(0,255,0,0.3)' }}>
+                    <div key={idx} className="card fade-in" style={{ borderColor: 'rgba(225,6,0,0.3)' }}>
                       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-                        <div style={{ color: '#00ff00', fontWeight: 'bold' }}>{item.descricao}</div>
+                        <div style={{ color: '#e10600', fontWeight: 'bold' }}>{item.descricao}</div>
                         <div style={{ textAlign: 'right', color: 'white' }}>Unit: R$ {Number(item.valorUnit).toFixed(2)}</div>
                         <div style={{ color: 'white' }}>Qtd: {item.qtd}</div>
                         <div style={{ textAlign: 'right', color: 'white' }}>Total: R$ {(item.qtd * item.valorUnit).toFixed(2)}</div>
@@ -540,6 +600,83 @@ function Drinks() {
           </div>
         )}
       </div>
+
+      {/* Modal de senha para resetar os registros */}
+      {resetModal && (
+        <div className="modal-overlay" onClick={() => setResetModal(false)}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()} style={{ textAlign: 'center', maxWidth: 420, width: '100%' }}>
+            <h2 style={{ color: '#e10600', marginBottom: 15, fontSize: 22 }}>🔒 Senha necessária</h2>
+            <p style={{ color: 'white', marginBottom: 20, fontSize: 15 }}>
+              Informe a senha para <strong>resetar todos os registros</strong>:
+            </p>
+
+            <form
+              autoComplete="off"
+              onSubmit={(e) => {
+                e.preventDefault();
+                confirmarReset();
+              }}
+            >
+              <input
+                type="password"
+                inputMode="numeric"
+                autoFocus
+                autoComplete="new-password"
+                name="senha-reset-drinks"
+                data-lpignore="true"
+                data-1p-ignore="true"
+                data-bwignore="true"
+                data-form-type="other"
+                spellCheck={false}
+                value={senhaInput}
+                onChange={(e) => setSenhaInput(e.target.value)}
+                placeholder="Senha"
+                style={{
+                  width: '100%',
+                  boxSizing: 'border-box',
+                  padding: 12,
+                  borderRadius: 8,
+                  border: '2px solid #e10600',
+                  backgroundColor: 'rgba(0, 0, 0, 0.7)',
+                  color: '#e10600',
+                  fontSize: 18,
+                  textAlign: 'center',
+                  letterSpacing: 4
+                }}
+              />
+            </form>
+
+            {senhaErro && (
+              <div style={{ color: '#ff5c5c', marginTop: 10, fontSize: 13 }}>{senhaErro}</div>
+            )}
+
+            <div style={{ display: 'flex', gap: 12, marginTop: 25, justifyContent: 'center', flexWrap: 'wrap' }}>
+              <button className="btn-primary" onClick={confirmarReset}>
+                Confirmar
+              </button>
+              <button
+                onClick={() => {
+                  setResetModal(false);
+                  setSenhaInput('');
+                  setSenhaErro('');
+                }}
+                style={{
+                  padding: '12px 30px',
+                  backgroundColor: 'transparent',
+                  border: '1px solid #ff4444',
+                  color: '#ff4444',
+                  borderRadius: 8,
+                  cursor: 'pointer',
+                  fontSize: 16,
+                  fontWeight: 'bold'
+                }}
+              >
+                Cancelar
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </ResponsiveLayout>
   );
 }
