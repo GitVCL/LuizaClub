@@ -245,6 +245,16 @@ const Comandas = () => {
 
   // Abre o modal de senha para cancelar/reduzir um produto
   const solicitarCancelamento = (tipo, idx) => {
+    // O produto "Serviço Garçom" pode ser removido sem senha
+    const item = itens[idx];
+    if (item && item.descricao === 'Serviço') {
+      if (tipo === 'qtd') {
+        executarRemocaoQuantidade(idx);
+      } else {
+        executarRemocaoItem(idx);
+      }
+      return;
+    }
     setSenhaInput('');
     setSenhaErro('');
     setSenhaModal({ tipo, idx });
