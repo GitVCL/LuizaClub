@@ -4,6 +4,10 @@ import '../GlobalLayout.css';
 
 const SENHA_RESET = '202030';
 
+// Status em que o campo de valor deve ser exibido e salvo
+const STATUS_COM_VALOR_CASA = ['metade'];
+const STATUS_COM_VALOR_UBER = ['sim', 'metade'];
+
 const Taxa = () => {
   const [taxas, setTaxas] = useState([]);
   const [nome, setNome] = useState('');
@@ -71,9 +75,9 @@ const Taxa = () => {
         body: JSON.stringify({
           nome: nome.trim(),
           pagouCasa,
-          pagouCasaValor: pagouCasa === 'metade' ? Number(pagouCasaValor) || 0 : null,
+          pagouCasaValor: STATUS_COM_VALOR_CASA.includes(pagouCasa) ? Number(pagouCasaValor) || 0 : null,
           deveUber,
-          deveUberValor: deveUber === 'metade' ? Number(deveUberValor) || 0 : null,
+          deveUberValor: STATUS_COM_VALOR_UBER.includes(deveUber) ? Number(deveUberValor) || 0 : null,
           userId
         })
       });
@@ -156,7 +160,19 @@ const Taxa = () => {
     { chave: 'metade', texto: 'Pagou metade', cor: '#ffb300', fundo: 'rgba(255, 179, 0, 0.12)' }
   ];
 
-  const EscolhaStatus = ({ valor, onChange, valorMetade, onChangeValorMetade, onBlurValorMetade }) => {
+  // Seletor de status com campo de valor opcional
+  const EscolhaStatus = ({
+    valor,
+    onChange,
+    valorMetade,
+    onChangeValorMetade,
+    onBlurValorMetade,
+    mostrarInputPara = ['metade'],
+    placeholderInput = 'Valor'
+  }) => {
+    const opcaoAtual = OPCOES_STATUS.find((o) => o.chave === valor);
+    const corInput = opcaoAtual?.cor || '#ffb300';
+
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
@@ -209,13 +225,13 @@ const Taxa = () => {
           })}
         </div>
 
-        {valor === 'metade' && (
+        {mostrarInputPara.includes(valor) && (
           <input
             type="number"
             min="0"
             step="0.01"
             inputMode="decimal"
-            placeholder="Valor pago"
+            placeholder={placeholderInput}
             value={valorMetade ?? ''}
             onChange={(e) => onChangeValorMetade(e.target.value)}
             onBlur={onBlurValorMetade}
@@ -224,9 +240,9 @@ const Taxa = () => {
               boxSizing: 'border-box',
               padding: 12,
               borderRadius: 8,
-              border: '2px solid #ffb300',
+              border: `2px solid ${corInput}`,
               backgroundColor: 'rgba(0, 0, 0, 0.7)',
-              color: '#ffb300',
+              color: corInput,
               fontSize: 16
             }}
           />
@@ -276,6 +292,8 @@ const Taxa = () => {
               onChange={setPagouCasa}
               valorMetade={pagouCasaValor}
               onChangeValorMetade={setPagouCasaValor}
+              mostrarInputPara={STATUS_COM_VALOR_CASA}
+              placeholderInput="Valor pago"
             />
           </div>
 
@@ -288,6 +306,8 @@ const Taxa = () => {
               onChange={setDeveUber}
               valorMetade={deveUberValor}
               onChangeValorMetade={setDeveUberValor}
+              mostrarInputPara={STATUS_COM_VALOR_UBER}
+              placeholderInput="Valor devido"
             />
           </div>
 
@@ -356,7 +376,7 @@ const Taxa = () => {
                     onChange={(v) =>
                       atualizarCampo(c, {
                         pagouCasa: v,
-                        pagouCasaValor: v === 'metade' ? c.pagouCasaValor ?? 0 : null
+                        pagouCasaValor: STATUS_COM_VALOR_CASA.includes(v) ? c.pagouCasaValor ?? 0 : null
                       })
                     }
                     valorMetade={c.pagouCasaValor}
@@ -364,6 +384,8 @@ const Taxa = () => {
                       setTaxas((prev) => prev.map((t) => (t.id === c.id ? { ...t, pagouCasaValor: v } : t)))
                     }
                     onBlurValorMetade={() => atualizarCampo(c, { pagouCasaValor: Number(c.pagouCasaValor) || 0 })}
+                    mostrarInputPara={STATUS_COM_VALOR_CASA}
+                    placeholderInput="Valor pago"
                   />
                 </div>
 
@@ -376,7 +398,7 @@ const Taxa = () => {
                     onChange={(v) =>
                       atualizarCampo(c, {
                         deveUber: v,
-                        deveUberValor: v === 'metade' ? c.deveUberValor ?? 0 : null
+                        deveUberValor: STATUS_COM_VALOR_UBER.includes(v) ? c.deveUberValor ?? 0 : null
                       })
                     }
                     valorMetade={c.deveUberValor}
@@ -384,6 +406,8 @@ const Taxa = () => {
                       setTaxas((prev) => prev.map((t) => (t.id === c.id ? { ...t, deveUberValor: v } : t)))
                     }
                     onBlurValorMetade={() => atualizarCampo(c, { deveUberValor: Number(c.deveUberValor) || 0 })}
+                    mostrarInputPara={STATUS_COM_VALOR_UBER}
+                    placeholderInput="Valor devido"
                   />
                 </div>
               </div>
