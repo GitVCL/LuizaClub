@@ -7,7 +7,10 @@ const SENHA_RESET = '202030';
 const Taxa = () => {
   const [taxas, setTaxas] = useState([]);
   const [nome, setNome] = useState('');
-  const [pagouCasa, setPagouCasa] = useState(false);
+  const [pagouCasa, setPagouCasa] = useState('nao');
+  const [pagouCasaValor, setPagouCasaValor] = useState('');
+  const [deveUber, setDeveUber] = useState('nao');
+  const [deveUberValor, setDeveUberValor] = useState('');
   const [carregando, setCarregando] = useState(false);
   const [resetModal, setResetModal] = useState(false);
   const [senhaInput, setSenhaInput] = useState('');
@@ -65,7 +68,14 @@ const Taxa = () => {
       const res = await fetch(API, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ nome: nome.trim(), pagouCasa, userId })
+        body: JSON.stringify({
+          nome: nome.trim(),
+          pagouCasa,
+          pagouCasaValor: pagouCasa === 'metade' ? Number(pagouCasaValor) || 0 : null,
+          deveUber,
+          deveUberValor: deveUber === 'metade' ? Number(deveUberValor) || 0 : null,
+          userId
+        })
       });
 
       if (!res.ok) {
@@ -76,27 +86,30 @@ const Taxa = () => {
       const nova = await res.json();
       setTaxas([nova, ...taxas]);
       setNome('');
-      setPagouCasa(false);
+      setPagouCasa('nao');
+      setPagouCasaValor('');
+      setDeveUber('nao');
+      setDeveUberValor('');
     } catch (err) {
       console.error('Erro ao adicionar card:', err);
       alert(`Erro ao adicionar card: ${err.message}`);
     }
   };
 
-  const definirPagouCasa = async (card, novoValor) => {
-    if (card.pagouCasa === novoValor) return;
-
-    setTaxas(taxas.map(t => (t.id === card.id ? { ...t, pagouCasa: novoValor } : t)));
+  const atualizarCampo = async (card, dados) => {
+    setTaxas((prev) => prev.map((t) => (t.id === card.id ? { ...t, ...dados } : t)));
 
     try {
-      await fetch(`${API}/${card.id}`, {
+      const res = await fetch(`${API}/${card.id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ pagouCasa: novoValor })
+        body: JSON.stringify(dados)
       });
+
+      if (!res.ok) throw new Error(`Erro ${res.status}`);
     } catch (err) {
       console.error('Erro ao atualizar card:', err);
-      setTaxas(taxas.map(t => (t.id === card.id ? { ...t, pagouCasa: card.pagouCasa } : t)));
+      setTaxas((prev) => prev.map((t) => (t.id === card.id ? card : t)));
     }
   };
 
@@ -136,71 +149,97 @@ const Taxa = () => {
     }
   };
 
-  // Caixas de decisão: pagou a casa / não pagou a casa
-  const EscolhaPagouCasa = ({ valor, onChange }) => {
-    const opcoes = [
-      { chave: false, texto: 'Não pagou a casa', cor: '#ff5c5c', fundo: 'rgba(255, 92, 92, 0.12)' },
-      { chave: true, texto: 'Pagou a casa', cor: '#00ff00', fundo: 'rgba(0, 255, 0, 0.12)' }
-    ];
+  // Caixas de decisão: não / sim / pagou metade (com valor)
+  const OPCOES_STATUS = [
+    { chave: 'nao', texto: 'Não', cor: '#ff5c5c', fundo: 'rgba(255, 92, 92, 0.12)' },
+    { chave: 'sim', texto: 'Sim', cor: '#00ff00', fundo: 'rgba(0, 255, 0, 0.12)' },
+    { chave: 'metade', texto: 'Pagou metade', cor: '#ffb300', fundo: 'rgba(255, 179, 0, 0.12)' }
+  ];
 
+  const EscolhaStatus = ({ valor, onChange, valorMetade, onChangeValorMetade, onBlurValorMetade }) => {
     return (
-      <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-        {opcoes.map((op) => {
-          const selecionado = valor === op.chave;
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+          {OPCOES_STATUS.map((op) => {
+            const selecionado = valor === op.chave;
 
-          return (
-            <button
-              key={String(op.chave)}
-              type="button"
-              onClick={() => onChange(op.chave)}
-              style={{
-                flex: '1 1 150px',
-                display: 'flex',
-                alignItems: 'center',
-                gap: 10,
-                padding: '10px 12px',
-                borderRadius: 8,
-                border: `2px solid ${selecionado ? op.cor : '#444'}`,
-                backgroundColor: selecionado ? op.fundo : 'transparent',
-                color: selecionado ? op.cor : '#aaa',
-                cursor: 'pointer',
-                fontWeight: 'bold',
-                fontSize: 14,
-                textAlign: 'left',
-                transition: 'all 0.3s ease'
-              }}
-            >
-              <span
+            return (
+              <button
+                key={op.chave}
+                type="button"
+                onClick={() => onChange(op.chave)}
                 style={{
-                  width: 20,
-                  height: 20,
-                  flexShrink: 0,
-                  borderRadius: 4,
-                  border: `2px solid ${selecionado ? op.cor : '#555'}`,
-                  backgroundColor: selecionado ? op.cor : 'transparent',
-                  color: '#000',
+                  flex: '1 1 110px',
                   display: 'flex',
                   alignItems: 'center',
-                  justifyContent: 'center',
+                  gap: 10,
+                  padding: '10px 12px',
+                  borderRadius: 8,
+                  border: `2px solid ${selecionado ? op.cor : '#444'}`,
+                  backgroundColor: selecionado ? op.fundo : 'transparent',
+                  color: selecionado ? op.cor : '#aaa',
+                  cursor: 'pointer',
+                  fontWeight: 'bold',
                   fontSize: 14,
-                  lineHeight: 1
+                  textAlign: 'left',
+                  transition: 'all 0.3s ease'
                 }}
               >
-                {selecionado ? '✓' : ''}
-              </span>
-              {op.texto}
-            </button>
-          );
-        })}
+                <span
+                  style={{
+                    width: 20,
+                    height: 20,
+                    flexShrink: 0,
+                    borderRadius: 4,
+                    border: `2px solid ${selecionado ? op.cor : '#555'}`,
+                    backgroundColor: selecionado ? op.cor : 'transparent',
+                    color: '#000',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontSize: 14,
+                    lineHeight: 1
+                  }}
+                >
+                  {selecionado ? '✓' : ''}
+                </span>
+                {op.texto}
+              </button>
+            );
+          })}
+        </div>
+
+        {valor === 'metade' && (
+          <input
+            type="number"
+            min="0"
+            step="0.01"
+            inputMode="decimal"
+            placeholder="Valor pago"
+            value={valorMetade ?? ''}
+            onChange={(e) => onChangeValorMetade(e.target.value)}
+            onBlur={onBlurValorMetade}
+            style={{
+              width: '100%',
+              boxSizing: 'border-box',
+              padding: 12,
+              borderRadius: 8,
+              border: '2px solid #ffb300',
+              backgroundColor: 'rgba(0, 0, 0, 0.7)',
+              color: '#ffb300',
+              fontSize: 16
+            }}
+          />
+        )}
       </div>
     );
   };
 
   return (
-    <ResponsiveLayout title="💰 Taxa">
-      {/* Formulário de novo card */}
+    <ResponsiveLayout title="💃 Funcionária">
+      {/* Formulário de nova funcionária */}
       <div className="card" style={{ marginBottom: 20 }}>
-        <h3 style={{ margin: '0 0 15px', color: '#e10600', fontSize: 18 }}>Adicionar Card</h3>
+        <h3 style={{ margin: '0 0 15px', color: '#e10600', fontSize: 18 }}>Adicionar Funcionária</h3>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
           <div>
@@ -230,14 +269,31 @@ const Taxa = () => {
 
           <div>
             <label className="form-label" style={{ display: 'block', marginBottom: 6, color: '#e10600' }}>
-              Situação
+              Ela já pagou a casa?
             </label>
-            <EscolhaPagouCasa valor={pagouCasa} onChange={setPagouCasa} />
+            <EscolhaStatus
+              valor={pagouCasa}
+              onChange={setPagouCasa}
+              valorMetade={pagouCasaValor}
+              onChangeValorMetade={setPagouCasaValor}
+            />
+          </div>
+
+          <div>
+            <label className="form-label" style={{ display: 'block', marginBottom: 6, color: '#e10600' }}>
+              Ela deve uber?
+            </label>
+            <EscolhaStatus
+              valor={deveUber}
+              onChange={setDeveUber}
+              valorMetade={deveUberValor}
+              onChangeValorMetade={setDeveUberValor}
+            />
           </div>
 
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 4 }}>
             <button className="btn-primary" onClick={adicionar}>
-              + Adicionar Card
+              + Adicionar Funcionária
             </button>
             <button
               onClick={abrirReset}
@@ -261,11 +317,11 @@ const Taxa = () => {
       {carregando ? (
         <div style={{ color: '#e10600' }}>Carregando...</div>
       ) : taxas.length === 0 ? (
-        <div style={{ color: '#aaa', fontSize: 14 }}>Nenhum card registrado.</div>
+        <div style={{ color: '#aaa', fontSize: 14 }}>Nenhuma funcionária registrada.</div>
       ) : (
         <>
           <div style={{ marginBottom: 8, color: '#e10600', fontWeight: 'bold' }}>
-            Total: {taxas.length} card(s)
+            Total: {taxas.length} funcionária(s)
           </div>
 
           <div className="responsive-grid">
@@ -275,7 +331,7 @@ const Taxa = () => {
                   <h3 style={{ margin: 0, fontSize: 20, color: '#e10600' }}>{c.nome}</h3>
                   <button
                     onClick={() => excluir(c)}
-                    title="Remover card"
+                    title="Remover funcionária"
                     style={{
                       background: 'transparent',
                       border: '1px solid #ff5c5c',
@@ -292,7 +348,43 @@ const Taxa = () => {
                 </div>
 
                 <div style={{ marginTop: 15 }}>
-                  <EscolhaPagouCasa valor={c.pagouCasa} onChange={(v) => definirPagouCasa(c, v)} />
+                  <div style={{ marginBottom: 6, color: '#e10600', fontSize: 13, fontWeight: 'bold' }}>
+                    Ela já pagou a casa?
+                  </div>
+                  <EscolhaStatus
+                    valor={c.pagouCasa}
+                    onChange={(v) =>
+                      atualizarCampo(c, {
+                        pagouCasa: v,
+                        pagouCasaValor: v === 'metade' ? c.pagouCasaValor ?? 0 : null
+                      })
+                    }
+                    valorMetade={c.pagouCasaValor}
+                    onChangeValorMetade={(v) =>
+                      setTaxas((prev) => prev.map((t) => (t.id === c.id ? { ...t, pagouCasaValor: v } : t)))
+                    }
+                    onBlurValorMetade={() => atualizarCampo(c, { pagouCasaValor: Number(c.pagouCasaValor) || 0 })}
+                  />
+                </div>
+
+                <div style={{ marginTop: 15 }}>
+                  <div style={{ marginBottom: 6, color: '#e10600', fontSize: 13, fontWeight: 'bold' }}>
+                    Ela deve uber?
+                  </div>
+                  <EscolhaStatus
+                    valor={c.deveUber}
+                    onChange={(v) =>
+                      atualizarCampo(c, {
+                        deveUber: v,
+                        deveUberValor: v === 'metade' ? c.deveUberValor ?? 0 : null
+                      })
+                    }
+                    valorMetade={c.deveUberValor}
+                    onChangeValorMetade={(v) =>
+                      setTaxas((prev) => prev.map((t) => (t.id === c.id ? { ...t, deveUberValor: v } : t)))
+                    }
+                    onBlurValorMetade={() => atualizarCampo(c, { deveUberValor: Number(c.deveUberValor) || 0 })}
+                  />
                 </div>
               </div>
             ))}

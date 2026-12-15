@@ -70,7 +70,7 @@ const ResponsiveLayout = ({ children, title }) => {
     // { path: '/finalizados', label: 'Finalizados', icon: '✅' }, // removido
     { path: '/drinks', label: 'Drinks', icon: '🍹' },
     { path: '/quartos', label: 'Quartos', icon: '🛏️' },
-    { path: '/taxa', label: 'Taxa', icon: '💰' },
+    { path: '/taxa', label: 'Funcionária', icon: '💃' },
     { path: '/', label: 'Logout', icon: '🚪' }
   ];
 

@@ -54,7 +54,7 @@ function Cronometro({ inicio, tempo, status }) {
 
 function Quartos() {
   const [quartos, setQuartos] = useState([]);
-  const [form, setForm] = useState({ nome: '', tempo: '30 minutos', formaPagamento: '', quarto: '', pagouCasa: false });
+  const [form, setForm] = useState({ nome: '', tempo: '30 minutos', formaPagamento: '', quarto: '' });
   const [loading, setLoading] = useState(false);
   const [creating, setCreating] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
@@ -208,21 +208,7 @@ function Quartos() {
 
       const quartoCriado = await res.json();
       await carregar();
-      setForm({ nome: '', tempo: '30 minutos', formaPagamento: '', quarto: '', pagouCasa: false });
-
-      // Se a box "Pagando a casa" estiver marcada, registra o card na página Taxa
-      if (form.pagouCasa && quartoCriado?.nome) {
-        try {
-          await fetch(`${API_BASE}/api/taxas`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ nome: quartoCriado.nome, pagouCasa: true, userId })
-          });
-        } catch (e) {
-          console.error('Erro ao registrar na Taxa:', e);
-          alert('Quarto criado, mas não foi possível registrar na página Taxa.');
-        }
-      }
+      setForm({ nome: '', tempo: '30 minutos', formaPagamento: '', quarto: '' });
 
       // Abre a impressão automaticamente após a criação
       if (quartoCriado && typeof quartoCriado === 'object' && quartoCriado.id) {
@@ -409,52 +395,6 @@ function Quartos() {
                  Quarto Repetido
                </option>
             </select>
-          </div>
-          <div className="form-group">
-            <label className="form-label">Taxa de estadia e liberação</label>
-            <button
-              type="button"
-              onClick={() => setForm({ ...form, pagouCasa: !form.pagouCasa })}
-              aria-pressed={form.pagouCasa}
-              style={{
-                width: '100%',
-                boxSizing: 'border-box',
-                display: 'flex',
-                alignItems: 'center',
-                gap: 10,
-                padding: '10px 12px',
-                borderRadius: 8,
-                border: `2px solid ${form.pagouCasa ? '#00ff00' : '#555'}`,
-                backgroundColor: form.pagouCasa ? 'rgba(0, 255, 0, 0.12)' : 'transparent',
-                color: form.pagouCasa ? '#00ff00' : '#aaa',
-                cursor: 'pointer',
-                fontWeight: 'bold',
-                fontSize: 14,
-                textAlign: 'left',
-                transition: 'all 0.3s ease'
-              }}
-            >
-              <span
-                style={{
-                  width: 20,
-                  height: 20,
-                  flexShrink: 0,
-                  boxSizing: 'border-box',
-                  borderRadius: 4,
-                  border: `2px solid ${form.pagouCasa ? '#00ff00' : '#555'}`,
-                  backgroundColor: form.pagouCasa ? '#00ff00' : 'transparent',
-                  color: '#000',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  fontSize: 14,
-                  lineHeight: 1
-                }}
-              >
-                {form.pagouCasa ? '✓' : ''}
-              </span>
-              {form.pagouCasa ? 'Pagamento confirmado' : 'Confirmar pagamento'}
-            </button>
           </div>
         </div>
         <div style={{ marginTop: 12 }}>
